@@ -492,8 +492,8 @@
   .about-page .person .portrait-placeholder { width: 100%; aspect-ratio: 35 / 39; }
   .about-page .person h3 { font-size: 21px; line-height: 25px; }
   .about-page .person small { font-size: 11px; line-height: 16px; }
-  .about-page :is(.approach-row, .expectation) { padding: 16px 0 28px; }
-  .about-page .expectation { background: none; }
+  .about-page .approach-row { padding: 16px 0 28px; }
+  .about-page .expectation { padding: 20px; background: #111113; }
   .about-page .expectation h3 { margin: 16px 0 12px; }
   .about-page :is(.approach-row, .expectation) p { line-height: 21px; }
 }

@@ -1,6 +1,7 @@
 import { SITE } from "../../config/site";
 import { SERVICES } from "../../content/services";
 import { AppLink } from "../ui/AppLink";
+import { openCookieSettings } from "./CookieConsent";
 
 export function Footer() {
   return (
@@ -17,8 +18,12 @@ export function Footer() {
           <div className="footer-contact">
             <h3>Get in touch</h3>
             <a className="footer-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <p><span className="footer-social">Instagram</span><i /> <span className="footer-social">Telegram</span><i /> <span className="footer-social">WhatsApp</span></p>
-            <p><a className="footer-social" href="https://www.upwork.com/agencies/2113366076931703146/" target="_blank" rel="noopener noreferrer">Upwork</a><i /> <span className="footer-social">LinkedIn</span></p>
+            <p>
+              <a className="footer-social" href="https://www.instagram.com/triawavestudio/" target="_blank" rel="noopener noreferrer">Instagram</a><i />
+              <a className="footer-social" href="https://t.me/Triawave" target="_blank" rel="noopener noreferrer">Telegram</a><i />
+              <a className="footer-social" href="https://wa.me/message/NQ7QA5B6J7C4H1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </p>
+            <p><a className="footer-social" href="https://www.upwork.com/agencies/2113366076931703146/" target="_blank" rel="noopener noreferrer">Upwork</a></p>
           </div>
         </div>
         <div className="footer-services">
@@ -35,8 +40,8 @@ export function Footer() {
       <div className="legal-strip">
         <span>© {SITE.legalYear} {SITE.name}</span>
         <span>Europe / Worldwide</span>
-        <AppLink href="/terms">Terms</AppLink>
         <AppLink href="/cookie-policy">Cookie Policy</AppLink>
+        <button className="cookie-settings-link" type="button" onClick={openCookieSettings}>Cookie Settings</button>
         <AppLink href="/privacy-policy">Privacy Policy</AppLink>
       </div>
     </>

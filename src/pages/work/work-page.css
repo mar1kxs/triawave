@@ -71,6 +71,7 @@
   font: 300 clamp(32px, 3.333vw, 64px)/1 var(--display);
   color: var(--muted);
 }
+.work-page a.work-page-placeholder { cursor: pointer; text-decoration: none; }
 .work-page .work-page-placeholder img {
   display: block;
   width: 100%;

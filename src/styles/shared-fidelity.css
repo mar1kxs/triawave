@@ -210,6 +210,9 @@
 }
 
 @media (max-width: 900px) {
+  .site-header-hidden {
+    transform: none;
+  }
   .site-header:has(.mobile-nav) {
     grid-template-columns: minmax(0, 1fr) auto;
     padding: 20px;

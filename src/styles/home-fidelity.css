@@ -917,7 +917,7 @@
   .home-page .audience-section { margin-top: 0; padding: 60px var(--page-pad); clip-path: polygon(0 16px,100% 0,100% 100%,0 100%); }
   .home-page .audience-section > h2 { margin: 30px 0 40px; font-size: 40px; }
   .home-page .audience-card { padding: 30px 0; }
-  .home-page .audience-card h3 { font-size: 22px; line-height: 26px; margin: 30px 0 16px; }
+  .home-page .audience-card h3 { font-size: 22px; line-height: 30px; font-weight: 500; letter-spacing: -0.04em; margin: 30px 0 16px; }
   .home-page .audience-card p { font-size: 14px; line-height: 21px; }
   .home-page .audience-icon { width: 74px; height: 42px; right: 8px; top: 24px; }
   .home-page .outcomes-section { padding: 60px var(--page-pad); }
@@ -925,7 +925,7 @@
   .home-page .outcomes-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .home-page .outcome { padding: 28px 20px 30px; }
   .home-page .outcome > span { font-size: 12px; }
-  .home-page .outcome h3 { font-size: 22px; line-height: 30px; margin: 20px 0 12px; }
+  .home-page .outcome h3 { font-size: 22px; line-height: 30px; font-weight: 500; letter-spacing: -0.04em; margin: 20px 0 12px; }
   .home-page .outcome p { margin: 0; font-size: 14px; line-height: 21px; }
 
   .home-page .services-section { padding: 60px var(--page-pad); }

@@ -1,7 +1,7 @@
 import { projectsFor, projectPresentation } from "../../data/projects";
 import { DiagonalArrow } from "../../components/ui/DiagonalArrow";
 import { WorkProjectImages } from "./WorkProjectImages";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefCallback } from "react";
 import { Shell } from "../../components/layout/Shell";
 import { Footer } from "../../components/layout/Footer";
 import { AppLink } from "../../components/ui/AppLink";
@@ -17,10 +17,45 @@ function CubeEdges() {
 }
 
 const PROJECTS = projectsFor("work");
+const WORK_PROJECT_LINKS: Readonly<Record<string, string>> = {
+  "liva-beauty": "https://liva-beauty.com/",
+  "tuscany-photo-tours": "https://tuscany-photo-tours.com/",
+  deftechcluster: "https://deftechcluster.org/ua",
+  "schooltogo-online": "https://schooltogo.online/",
+  "kuberg-app": "https://www.kuberg-moto.com/",
+  "kyiv-energy": "https://kyivenergy.com/",
+  "bml-lab": "https://bml-lab.com.ua/",
+  "panegrip-dev": "https://panegrip.dev/",
+  cosmovar: "https://www.cosmovar.com/",
+};
+
+function WorkProjectCard({ project, eager = false, onElement, tabIndex }: {
+  project: (typeof PROJECTS)[number];
+  eager?: boolean;
+  onElement?: RefCallback<HTMLElement>;
+  tabIndex?: number;
+}) {
+  const { title, alt, tags } = projectPresentation(project, "work");
+  const label = `${title}. ${tags.join(", ")}. ${alt}`;
+  const children = <>
+    <WorkProjectImages project={project} eager={eager} />
+    <span className="work-project-title" aria-hidden="true">{title}</span>
+    <div className="work-project-tags" aria-hidden="true">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+  </>;
+  const href = WORK_PROJECT_LINKS[project.id];
+
+  return href
+    ? <a ref={onElement} tabIndex={tabIndex} className="work-page-placeholder" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} Opens project in a new tab`}>
+        {children}
+      </a>
+    : <div ref={onElement} tabIndex={tabIndex} className="work-page-placeholder" role="img" aria-label={label}>
+        {children}
+      </div>;
+}
 
 export default function WorkPage() {
   const [expanded, setExpanded] = useState(false);
-  const firstNewProject = useRef<HTMLDivElement>(null);
+  const firstNewProject = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const page = document.querySelector<HTMLElement>(".work-page");
@@ -65,23 +100,15 @@ export default function WorkPage() {
       <section className="work-page-projects" id="work-projects" aria-label="Projects">
         <div className="work-page-grid" id="work-project-grid">
           {PROJECTS.slice(0, 6).map((project, index) =>
-            <div className="work-page-placeholder" role="img" aria-label={`${projectPresentation(project, "work").title}. ${projectPresentation(project, "work").tags.join(", ")}. ${projectPresentation(project, "work").alt}`} key={project.id}>
-              <WorkProjectImages project={project} eager={index === 0} />
-              <span className="work-project-title" aria-hidden="true">{projectPresentation(project, "work").title}</span>
-              <div className="work-project-tags" aria-hidden="true">{projectPresentation(project, "work").tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-            </div>
+            <WorkProjectCard key={project.id} project={project} eager={index === 0} />
           )}
         </div>
         <div className="work-projects-expansion" id="work-extra-projects" data-open={expanded} aria-hidden={!expanded} inert={!expanded}>
           <div className="work-projects-expansion-inner">
             <div className="work-page-grid work-extra-grid">
-              {PROJECTS.slice(6).map((project, index) => <div className="work-page-placeholder" role="img"
-                aria-label={`${projectPresentation(project, "work").title}. ${projectPresentation(project, "work").tags.join(", ")}. ${projectPresentation(project, "work").alt}`} key={project.id}
-                ref={index === 0 ? firstNewProject : undefined} tabIndex={index === 0 ? -1 : undefined}>
-                <WorkProjectImages project={project} />
-                <span className="work-project-title" aria-hidden="true">{projectPresentation(project, "work").title}</span>
-                <div className="work-project-tags" aria-hidden="true">{projectPresentation(project, "work").tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              </div>)}
+              {PROJECTS.slice(6).map((project, index) => <WorkProjectCard key={project.id} project={project}
+                onElement={index === 0 ? node => { firstNewProject.current = node; } : undefined}
+                tabIndex={index === 0 ? -1 : undefined} />)}
             </div>
           </div>
         </div>

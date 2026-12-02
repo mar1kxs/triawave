@@ -1414,13 +1414,14 @@ img {
 
 .legal-strip {
   align-items: center;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   background: var(--footer);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: #c8c3ca;
-  display: grid;
   font-family: var(--display);
   font-size: 11px;
-  grid-template-columns: repeat(5, 1fr);
   text-transform: uppercase;
   padding: 20px var(--page-pad);
   gap: 16px;
