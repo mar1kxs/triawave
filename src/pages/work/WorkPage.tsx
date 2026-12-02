@@ -7,6 +7,7 @@ import { Footer } from "../../components/layout/Footer";
 import { AppLink } from "../../components/ui/AppLink";
 import { SITE } from "../../config/site";
 import { InnerPageCTA } from "../shared/InnerPageCTA";
+import { PROJECT_WEBSITE_LINKS } from "../../data/project-links";
 import "./work-page.css";
 
 
@@ -17,17 +18,6 @@ function CubeEdges() {
 }
 
 const PROJECTS = projectsFor("work");
-const WORK_PROJECT_LINKS: Readonly<Record<string, string>> = {
-  "liva-beauty": "https://liva-beauty.com/",
-  "tuscany-photo-tours": "https://tuscany-photo-tours.com/",
-  deftechcluster: "https://deftechcluster.org/ua",
-  "schooltogo-online": "https://schooltogo.online/",
-  "kuberg-app": "https://www.kuberg-moto.com/",
-  "kyiv-energy": "https://kyivenergy.com/",
-  "bml-lab": "https://bml-lab.com.ua/",
-  "panegrip-dev": "https://panegrip.dev/",
-  cosmovar: "https://www.cosmovar.com/",
-};
 
 function WorkProjectCard({ project, eager = false, onElement, tabIndex }: {
   project: (typeof PROJECTS)[number];
@@ -42,7 +32,7 @@ function WorkProjectCard({ project, eager = false, onElement, tabIndex }: {
     <span className="work-project-title" aria-hidden="true">{title}</span>
     <div className="work-project-tags" aria-hidden="true">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
   </>;
-  const href = WORK_PROJECT_LINKS[project.id];
+  const href = PROJECT_WEBSITE_LINKS[project.id];
 
   return href
     ? <a ref={onElement} tabIndex={tabIndex} className="work-page-placeholder" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} Opens project in a new tab`}>

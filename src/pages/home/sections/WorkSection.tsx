@@ -4,6 +4,7 @@ import { AppLink } from "../../../components/ui/AppLink";
 import { SectionHead } from "../../../components/ui/SectionHead";
 import { Reveal } from "../../../components/ui/Reveal";
 import { homeProjects, homeProjectImage } from "../../../data/projects";
+import { PROJECT_WEBSITE_LINKS } from "../../../data/project-links";
 
 export function WorkSection() {
   return (
@@ -26,7 +27,11 @@ export function WorkSection() {
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <small>{project.services}</small>
-              <AppLink href={project.href ?? "/work"} className="text-link">Explore the project <span aria-hidden="true" /></AppLink>
+              <AppLink href={PROJECT_WEBSITE_LINKS[project.id] ?? project.href ?? "/work"} className="text-link"
+                target={PROJECT_WEBSITE_LINKS[project.id] ? "_blank" : undefined}
+                rel={PROJECT_WEBSITE_LINKS[project.id] ? "noopener noreferrer" : undefined}>
+                Explore the project <span aria-hidden="true" />
+              </AppLink>
             </div>
           </Reveal>
         ))}
