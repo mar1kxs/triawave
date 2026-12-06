@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { isMotionDisabled } from "../../lib/motion/preferences";
+import { subscribeToScrollUpdates } from "../../lib/motion/smoothScroll";
 
 export function useDeliverableMotion() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -66,17 +67,23 @@ export function useDeliverableMotion() {
       });
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(render); };
+    const onScroll = () => {
+      if (needsMeasure) { schedule(); return; }
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      render();
+    };
+    const unsubscribeScroll = subscribeToScrollUpdates(onScroll);
     const resize = () => { needsMeasure = true; schedule(); };
     const observer = new ResizeObserver(resize);
     cards.forEach((card) => observer.observe(card));
-    window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", resize);
     preference.addEventListener("change", resize);
     schedule();
     return () => {
       window.cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", schedule);
+      unsubscribeScroll();
       window.removeEventListener("resize", resize);
       preference.removeEventListener("change", resize);
       clear();

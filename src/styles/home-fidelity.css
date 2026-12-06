@@ -15,6 +15,12 @@
   display: none;
 }
 
+.home-hero.grid-field {
+  background-image: linear-gradient(#A8A8AD13 1px, transparent 1px),
+    linear-gradient(90deg, #A8A8AD13 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
 .home-hero .eyebrow {
   line-height: 16.5px;
   margin-bottom: 16px;
@@ -263,9 +269,6 @@
     padding-top: clamp(72px, 9vw, 178px);
   }
   .home-hero.grid-field {
-    background-image: linear-gradient(#85858514 1px, transparent 1px),
-      linear-gradient(90deg, #85858514 1px, transparent 1px);
-    background-size: 16px 16px;
     background-position: 0 11px,
       8px 0;
   }
@@ -816,6 +819,7 @@
 }
 
 @media (max-width: 700px) {
+  .home-hero.grid-field { background-size: 32px 32px; }
   .home-page .section-head { font-size: 10px; }
   .site-header {
     grid-template-columns: minmax(0, 1fr) auto auto;

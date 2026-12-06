@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { isMotionDisabled } from "../../../lib/motion/preferences";
+import { subscribeToScrollUpdates } from "../../../lib/motion/smoothScroll";
 
 /**
  * Tracks active steps with scroll geometry on desktop and an observer on
@@ -15,6 +16,7 @@ export function useProcessProgress(stepCount: number) {
     let frame = 0;
     let resizeObserver: ResizeObserver | null = null;
     let stepObserver: IntersectionObserver | null = null;
+    let unsubscribeScroll: (() => void) | null = null;
     let listening = false;
     const section = sectionRef.current;
 
@@ -45,7 +47,8 @@ export function useProcessProgress(stepCount: number) {
     const stopTracking = (reset = true) => {
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
-      window.removeEventListener("scroll", scheduleUpdate);
+      unsubscribeScroll?.();
+      unsubscribeScroll = null;
       window.removeEventListener("resize", scheduleUpdate);
       resizeObserver?.disconnect();
       resizeObserver = null;
@@ -65,7 +68,11 @@ export function useProcessProgress(stepCount: number) {
       if (desktopQuery.matches) {
         resizeObserver = new ResizeObserver(scheduleUpdate);
         resizeObserver.observe(section);
-        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        unsubscribeScroll = subscribeToScrollUpdates(() => {
+          if (frame) window.cancelAnimationFrame(frame);
+          frame = 0;
+          update();
+        });
         window.addEventListener("resize", scheduleUpdate);
         scheduleUpdate();
       } else {

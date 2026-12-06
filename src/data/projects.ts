@@ -226,7 +226,12 @@ export const PROJECTS: readonly Project[] = [
     },
     "placements": {
       "work": {
-        "order": 3
+        "order": 3,
+        "tags": [
+          "Online School",
+          "UX/UI",
+          "Web Development"
+        ]
       },
       "uiux": {
         "order": 2
@@ -332,7 +337,12 @@ export const PROJECTS: readonly Project[] = [
     "placements": {
       "work": {
         "order": 5,
-        "title": "KYIV ENERGY"
+        "title": "KYIV ENERGY",
+        "tags": [
+          "Energy Solutions",
+          "UX/UI",
+          "Web Development"
+        ]
       },
       "wix": {
         "order": 2,
@@ -405,7 +415,12 @@ export const PROJECTS: readonly Project[] = [
     },
     "placements": {
       "work": {
-        "order": 6
+        "order": 6,
+        "tags": [
+          "Digital Pathology",
+          "UX/UI",
+          "Web Development"
+        ]
       },
       "strategy": {
         "order": 3,
@@ -457,7 +472,7 @@ export const PROJECTS: readonly Project[] = [
         "tags": [
           "AI Developer Tools",
           "UX/UI",
-          "App Development"
+          "Web Development"
         ]
       },
       "wix": {
@@ -531,7 +546,12 @@ export const PROJECTS: readonly Project[] = [
     },
     "placements": {
       "work": {
-        "order": 8
+        "order": 8,
+        "tags": [
+          "Sweepstakes Casino",
+          "UX/UI",
+          "Web Development"
+        ]
       },
       "strategy": {
         "order": 0,
@@ -583,7 +603,12 @@ export const PROJECTS: readonly Project[] = [
     },
     "placements": {
       "work": {
-        "order": 9
+        "order": 9,
+        "tags": [
+          "Beauty & Aesthetics",
+          "UX/UI",
+          "Web Development"
+        ]
       },
       "strategy": {
         "order": 2,

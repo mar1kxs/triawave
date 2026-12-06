@@ -82,7 +82,7 @@ export function structuredDataForPath(path: string): Record<string, unknown> | n
         email: SITE.email,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_URL}/assets/logo.svg`,
+          url: `${SITE_URL}/organization-logo.png`,
         },
         description: route.description,
       },

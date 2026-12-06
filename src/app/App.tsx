@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AboutPage from "../pages/about/AboutPage";
 import HomePage from "../pages/home/HomePage";
 import WorkPage from "../pages/work/WorkPage";
@@ -17,6 +17,7 @@ import { applySeo } from "./seo";
 import { usePageMotion } from "../lib/motion/usePageMotion";
 import { scrollToDestination, startSmoothScroll, targetForHash } from "../lib/motion/smoothScroll";
 import CookieConsent from "../components/layout/CookieConsent";
+import CustomCursor from "../components/ui/CustomCursor";
 
 function CookiePolicyPage() {
   return <main className="cookie-policy-page">
@@ -38,6 +39,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const [path, setPath] = useState(() => normalizePath(
     initialPath ?? (typeof window === "undefined" ? "/" : window.location.pathname),
   ));
+  const currentPath = useRef(path);
+  currentPath.current = path;
   usePageMotion(path);
 
   useEffect(() => {
@@ -45,21 +48,38 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, [path]);
 
   useEffect(() => {
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
     const stop = startSmoothScroll();
     const frame = requestAnimationFrame(() => {
       const target = targetForHash(window.location.hash);
-      if (target) scrollToDestination(target, true);
+      scrollToDestination(target ?? 0, true);
     });
     return () => {
       cancelAnimationFrame(frame);
       stop();
+      window.history.scrollRestoration = previousRestoration;
     };
   }, []);
 
   useEffect(() => {
-    const onNavigation = () => setPath(normalizePath(window.location.pathname));
+    let frame = 0;
+    const onNavigation = () => {
+      const previousPath = currentPath.current;
+      const nextPath = normalizePath(window.location.pathname);
+      currentPath.current = nextPath;
+      setPath(nextPath);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => requestAnimationFrame(() => {
+        const target = targetForHash(window.location.hash);
+        scrollToDestination(target ?? 0, previousPath !== nextPath || !target);
+      }));
+    };
     window.addEventListener("popstate", onNavigation);
-    return () => window.removeEventListener("popstate", onNavigation);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", onNavigation);
+    };
   }, []);
 
   let page;
@@ -78,5 +98,5 @@ export default function App({ initialPath }: { initialPath?: string }) {
   else if (path === "/services/website-support-optimization") page = <WebsiteSupportPage />;
   else if (routeForPath(path)) page = <PlaceholderPage title={screenTitleForPath(path)} />;
   else page = <NotFoundPage />;
-  return <>{page}<CookieConsent path={path} /></>;
+  return <>{page}<CookieConsent path={path} /><CustomCursor /></>;
 }

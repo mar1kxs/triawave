@@ -1,4 +1,4 @@
-import { setSmoothScrollPaused } from "../../../lib/motion/smoothScroll";
+import { setSmoothScrollPaused, subscribeToScrollUpdates } from "../../../lib/motion/smoothScroll";
 import { SiteImage } from "../../ui/SiteImage";
 import { SITE } from "../../../config/site";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -37,10 +37,10 @@ export function Header({ brand, servicesArrow = "/assets/header-arrow-down.svg" 
       if (event.clientY <= 20) setHeaderVisible(true);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const unsubscribeScroll = subscribeToScrollUpdates(onScroll);
     window.addEventListener("mousemove", onPointerMove);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      unsubscribeScroll();
       window.removeEventListener("mousemove", onPointerMove);
     };
   }, [mobileOpen]);

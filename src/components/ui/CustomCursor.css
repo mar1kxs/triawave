@@ -1,0 +1,37 @@
+html.custom-cursor-active,
+html.custom-cursor-active *,
+html.custom-cursor-active *::before,
+html.custom-cursor-active *::after {
+  cursor: none !important;
+}
+
+.custom-cursor {
+  --custom-cursor-size: 12px;
+  position: fixed;
+  z-index: 99999;
+  top: 0;
+  left: 0;
+  width: var(--custom-cursor-size);
+  height: var(--custom-cursor-size);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) translate(-50%, -50%);
+  transition: opacity 100ms linear;
+}
+
+.custom-cursor__square {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: var(--pink);
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 120ms ease-out;
+}
+
+.custom-cursor[data-visible="true"] { opacity: 1; }
+.custom-cursor[data-hover="true"] .custom-cursor__square { transform: scale(1.35); }
+.custom-cursor[data-pressed="true"] .custom-cursor__square { transform: scale(0.8); }
