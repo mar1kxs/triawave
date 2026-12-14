@@ -16,17 +16,25 @@ export function Header({ brand, servicesArrow = "/assets/header-arrow-down.svg" 
 
   useEffect(() => {
     let previousScrollY = window.scrollY;
+    let hidden = false;
+
+    const revealHeader = () => {
+      if (!hidden) return;
+      hidden = false;
+      setHeaderVisible(true);
+    };
 
     const onScroll = () => {
       const currentScrollY = window.scrollY;
       if (mobileOpen) {
-        setHeaderVisible(true);
+        revealHeader();
         previousScrollY = currentScrollY;
         return;
       }
       if (currentScrollY <= 8 || currentScrollY < previousScrollY) {
-        setHeaderVisible(true);
-      } else if (currentScrollY > previousScrollY + 4) {
+        revealHeader();
+      } else if (!hidden && currentScrollY > previousScrollY + 4) {
+        hidden = true;
         setHeaderVisible(false);
         setMenuOpen(false);
         setMenuPinned(false);
@@ -34,7 +42,7 @@ export function Header({ brand, servicesArrow = "/assets/header-arrow-down.svg" 
       previousScrollY = currentScrollY;
     };
     const onPointerMove = (event: MouseEvent) => {
-      if (event.clientY <= 20) setHeaderVisible(true);
+      if (event.clientY <= 20) revealHeader();
     };
 
     const unsubscribeScroll = subscribeToScrollUpdates(onScroll);

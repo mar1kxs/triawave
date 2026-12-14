@@ -61,17 +61,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Tuscany photo tours website displayed on a laptop",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-08.png",
+        "src": "/projects/work-project-08.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/custom-tuscany-hover.png",
+        "src": "/projects/custom-tuscany-hover.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/custom-tuscany.png",
+        "src": "/projects/custom-tuscany.jpg",
         "width": 743,
         "height": 743
       }
@@ -116,17 +116,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Beauty and ritual website displayed on a laptop",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-07.png",
+        "src": "/projects/work-project-07.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/uiux-liva-beauty.png",
+        "src": "/projects/uiux-liva-beauty.jpg",
         "width": 742,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/uiux-hover-liva-beauty.png",
+        "src": "/projects/uiux-hover-liva-beauty.jpg",
         "width": 743,
         "height": 743
       }
@@ -162,17 +162,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Innovation Bridges website displayed on a smartphone",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-06.png",
+        "src": "/projects/work-project-06.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/strategy-project-02.png",
+        "src": "/projects/strategy-project-02.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/strategy-hover-03.png",
+        "src": "/projects/strategy-hover-03.jpg",
         "width": 743,
         "height": 743
       }
@@ -209,17 +209,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Online school website displayed on a smartphone",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-05.png",
+        "src": "/projects/work-project-05.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/uiux-schooltogo.png",
+        "src": "/projects/uiux-schooltogo.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/uiux-hover-schooltogo.png",
+        "src": "/projects/uiux-hover-schooltogo.jpg",
         "width": 743,
         "height": 743
       }
@@ -260,22 +260,22 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Kuberg electric bike website displayed on a smartphone",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-04.png",
+        "src": "/projects/work-project-04.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/ecommerce-kuberg.png",
+        "src": "/projects/ecommerce-kuberg.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/ecommerce-kuberg-hover.png",
+        "src": "/projects/ecommerce-kuberg-hover.jpg",
         "width": 743,
         "height": 743
       },
       "homeLandscape": {
-        "src": "/projects/kuberg-home.png",
+        "src": "/projects/kuberg-home.jpg",
         "width": 1600,
         "height": 711
       }
@@ -319,17 +319,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Kyiv Energy website displayed on a tablet",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-03.png",
+        "src": "/projects/work-project-03.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/wix-kyiv-energy.png",
+        "src": "/projects/wix-kyiv-energy.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/wix-kyiv-energy-hover.png",
+        "src": "/projects/wix-kyiv-energy-hover.jpg",
         "width": 743,
         "height": 743
       }
@@ -398,17 +398,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Medical laboratory website displayed on a desktop computer",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-02.png",
+        "src": "/projects/work-project-02.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/strategy-project-04.png",
+        "src": "/projects/strategy-project-04.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/strategy-hover-01.png",
+        "src": "/projects/strategy-hover-01.jpg",
         "width": 743,
         "height": 743
       }
@@ -450,17 +450,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "AI coding assistant website shown on a desktop monitor",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-01.png",
+        "src": "/projects/work-project-01.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/wix-panegrip.png",
+        "src": "/projects/wix-panegrip.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/wix-panegrip-hover.png",
+        "src": "/projects/wix-panegrip-hover.jpg",
         "width": 743,
         "height": 743
       }
@@ -529,17 +529,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Sweepstakes casino mobile app displayed on a smartphone",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-10.png",
+        "src": "/projects/work-project-10.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/strategy-project-01.png",
+        "src": "/projects/strategy-project-01.jpg",
         "width": 743,
         "height": 742
       },
       "squareHover": {
-        "src": "/projects/strategy-hover-04.png",
+        "src": "/projects/strategy-hover-04.jpg",
         "width": 743,
         "height": 743
       }
@@ -586,17 +586,17 @@ export const PROJECTS: readonly Project[] = [
     "alt": "Beauty and aesthetics website displayed on a laptop",
     "images": {
       "landscape": {
-        "src": "/projects/work-project-09.png",
+        "src": "/projects/work-project-09.jpg",
         "width": 895,
         "height": 550
       },
       "square": {
-        "src": "/projects/strategy-project-03.png",
+        "src": "/projects/strategy-project-03.jpg",
         "width": 743,
         "height": 743
       },
       "squareHover": {
-        "src": "/projects/strategy-hover-02.png",
+        "src": "/projects/strategy-hover-02.jpg",
         "width": 743,
         "height": 743
       }

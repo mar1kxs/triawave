@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 
-const origin = process.env.COOKIE_AUDIT_ORIGIN ?? "http://127.0.0.1:5173";
+const origin = process.env.COOKIE_AUDIT_ORIGIN ?? "http://127.0.0.1:5174/";
 const browser = await chromium.launch({ headless: true, executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe" });
 const context = await browser.newContext();
 const page = await context.newPage();

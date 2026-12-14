@@ -434,7 +434,9 @@ img {
   display: inline-block;
   flex-shrink: 0;
   height: 1px;
-  transition: width 0.2s ease;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
   width: 40px;
 }
 
@@ -442,7 +444,7 @@ img {
 
 .text-link:hover span,
 .text-link:hover i {
-  width: 55px;
+  transform: scaleX(1.375);
 }
 }
 
@@ -1385,8 +1387,19 @@ img {
   position: relative;
   width: 20px;
   height: 1px;
+}
+
+.footer-service-arrow::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 28px;
+  height: 1px;
   background: currentColor;
-  transition: width 0.2s ease;
+  transform: scaleX(0.7142857);
+  transform-origin: right center;
+  transition: transform 0.2s ease;
 }
 
 .footer-service-arrow::after {
@@ -1402,14 +1415,13 @@ img {
 }
 
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
-
-.footer-services a:hover .footer-service-arrow {
-  width: 28px;
+.footer-services a:hover .footer-service-arrow::before {
+  transform: scaleX(1);
 }
 }
 
-.footer-services a:focus-visible .footer-service-arrow {
-  width: 28px;
+.footer-services a:focus-visible .footer-service-arrow::before {
+  transform: scaleX(1);
 }
 
 .legal-strip {

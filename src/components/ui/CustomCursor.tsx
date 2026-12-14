@@ -58,14 +58,9 @@ export default function CustomCursor() {
       schedule();
     };
 
-    const onPointerDown = (event: PointerEvent) => {
-      if (active && event.pointerType === "mouse") cursor.dataset.pressed = "true";
-    };
-    const onPointerUp = () => { cursor.dataset.pressed = "false"; };
     const onPointerEnter = (event: PointerEvent) => onPointerMove(event);
     const onPointerLeave = () => {
       cursor.dataset.hover = "false";
-      cursor.dataset.pressed = "false";
       setVisibility(false);
     };
     const onVisibilityChange = () => {
@@ -76,7 +71,6 @@ export default function CustomCursor() {
       const shouldBeActive = finePointer.matches && !reducedMotion.matches;
       if (active === shouldBeActive) return;
       active = shouldBeActive;
-      document.documentElement.classList.toggle("custom-cursor-active", active);
       cursor.dataset.active = String(active);
       if (!active) {
         if (frame) window.cancelAnimationFrame(frame);
@@ -87,9 +81,6 @@ export default function CustomCursor() {
 
     sync();
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    window.addEventListener("pointerup", onPointerUp, { passive: true });
-    window.addEventListener("pointercancel", onPointerUp, { passive: true });
     window.addEventListener("blur", onPointerLeave);
     document.documentElement.addEventListener("pointerenter", onPointerEnter);
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
@@ -99,11 +90,7 @@ export default function CustomCursor() {
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
-      document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
       window.removeEventListener("blur", onPointerLeave);
       document.documentElement.removeEventListener("pointerenter", onPointerEnter);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
@@ -114,7 +101,7 @@ export default function CustomCursor() {
   }, []);
 
   return (
-    <div ref={cursorRef} className="custom-cursor" aria-hidden="true" data-active="false" data-visible="false" data-hover="false" data-pressed="false">
+    <div ref={cursorRef} className="custom-cursor" aria-hidden="true" data-active="false" data-visible="false" data-hover="false">
       <span className="custom-cursor__square" />
     </div>
   );

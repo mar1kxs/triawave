@@ -1,12 +1,5 @@
-html.custom-cursor-active,
-html.custom-cursor-active *,
-html.custom-cursor-active *::before,
-html.custom-cursor-active *::after {
-  cursor: none !important;
-}
-
 .custom-cursor {
-  --custom-cursor-size: 12px;
+  --custom-cursor-size: 8px;
   position: fixed;
   z-index: 99999;
   top: 0;
@@ -34,4 +27,3 @@ html.custom-cursor-active *::after {
 
 .custom-cursor[data-visible="true"] { opacity: 1; }
 .custom-cursor[data-hover="true"] .custom-cursor__square { transform: scale(1.35); }
-.custom-cursor[data-pressed="true"] .custom-cursor__square { transform: scale(0.8); }

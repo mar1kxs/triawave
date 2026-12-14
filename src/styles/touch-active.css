@@ -13,7 +13,7 @@
   .cookie-button--primary:active { background: #ff4ca2; }
   .mega-column a:active { color: var(--pink); }
   .text-link:active span,
-  .text-link:active i { width: 55px; }
+  .text-link:active i { transform: scaleX(1.375); }
   .work-card:active .work-image img,
   .work-card:has(:active) .work-image img { transform: scale(1.025); }
 
@@ -27,7 +27,7 @@
   .process-step:active { color: var(--white); }
   .process-step:active::before { background: var(--pink); }
   .footer-services a:active { background-color: #2d2d32; }
-  .footer-services a:active .footer-service-arrow { width: 28px; }
+  .footer-services a:active .footer-service-arrow::before { transform: scaleX(1); }
   .audience-card:active,
   .audience-card:has(:active) { background: #ebe7e4; }
 

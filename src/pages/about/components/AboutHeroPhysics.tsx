@@ -51,7 +51,7 @@ export function AboutHeroPhysics() {
       let lx = c * x + s * y;
       let ly = -s * x + c * y;
 
-      for (const axis of [0, 1]) {
+      for (let axis = 0; axis < 2; axis += 1) {
         const position = axis === 0 ? lx : ly;
         if (Math.abs(position) <= limit) continue;
         const sign = Math.sign(position);
