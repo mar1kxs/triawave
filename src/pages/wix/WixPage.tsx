@@ -9,12 +9,14 @@ import { Footer } from "../../components/layout/Footer";
 import { AppLink } from "../../components/ui/AppLink";
 import { InnerPageCTA, InnerSectionLabel } from "../shared/InnerPageCTA";
 import { DELIVERABLES as WEBFLOW_DELIVERABLES, STRATEGY_AUDIENCES as WEBFLOW_AUDIENCES, STRATEGY_FAQ as WEBFLOW_FAQ, STRATEGY_STEPS as WEBFLOW_STEPS, WIX_AUDIENCES, WIX_DELIVERABLES, WIX_FAQ, WIX_STEPS } from "./content";
-import { useDeliverableMotion } from "./useDeliverableMotion";
+import { useDeliverableMotion } from "../shared/useDeliverableMotion";
 import { StrategyFaqItem } from "./StrategyFaqItem";
 import { StrategyCubes } from "./StrategyCubes";
 import "./wix-hero.css";
 import { WixEditor } from "./WixEditor";
 import { ServiceProcessSection } from "../shared/ServiceProcessSection";
+import { useWebflowMotion } from "./motion/useWebflowMotion";
+import "./motion/webflow-motion.css";
 
 const WIX_PROJECTS = projectsFor("wix");
 
@@ -27,6 +29,7 @@ export default function WixPage({ platform = "Wix Studio" }: { platform?: "Wix S
     : { deliverables: WEBFLOW_DELIVERABLES, audiences: WEBFLOW_AUDIENCES, steps: WEBFLOW_STEPS, faq: WEBFLOW_FAQ };
   const deliverablesRef = useDeliverableMotion();
   const pageRef = useRef<HTMLElement>(null);
+  useWebflowMotion(pageRef, platform === "Webflow");
   useEffect(() => {
     const page = pageRef.current;
     const header = document.querySelector<HTMLElement>(".site-header");

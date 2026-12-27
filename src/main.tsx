@@ -8,18 +8,21 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/dm-sans/latin-600.css";
 import App from "./app/App";
+import { loadPage } from "./app/pageLoader";
+import { normalizePath } from "./config/routes";
 
 import "./styles/index.css";
 
-const root = document.getElementById("root")!;
-const app = (
-  <React.StrictMode>
-    <App initialPath={window.location.pathname} />
-  </React.StrictMode>
-);
-
-if (root.hasChildNodes()) {
-  hydrateRoot(root, app);
-} else {
-  createRoot(root).render(app);
+async function start() {
+  const root = document.getElementById("root")!;
+  const page = await loadPage(window.location.pathname);
+  const app = (
+    <React.StrictMode>
+      <App initialPath={window.location.pathname} initialPage={page} />
+    </React.StrictMode>
+  );
+  if (root.hasChildNodes() && document.documentElement.dataset.prerenderPath === normalizePath(window.location.pathname)) hydrateRoot(root, app);
+  else createRoot(root).render(app);
 }
+
+void start();

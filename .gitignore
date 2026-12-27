@@ -6,6 +6,14 @@ output/
 .vite/
 .vercel/
 
+# Local documentation and audit reports
+/docs/
+/documentation/
+/audits/
+/reports/
+*.md
+!README.md
+
 .DS_Store
 *.log
 .env

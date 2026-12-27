@@ -2,6 +2,7 @@ import { SiteImage } from "../../../components/ui/SiteImage";
 import { MotionHeading } from "../../../components/ui/MotionHeading";
 import { SectionHead } from "../../../components/ui/SectionHead";
 import { Reveal } from "../../../components/ui/Reveal";
+import { MotionNumber } from "../../../components/ui/MotionNumber";
 import { AUDIENCES } from "../content";
 
 export function AudienceSection() {
@@ -12,7 +13,7 @@ export function AudienceSection() {
       <div className="audience-grid">
         {AUDIENCES.map((audience) => (
           <Reveal className="audience-card" key={audience.title}>
-            <span>{audience.number}</span>
+            <MotionNumber value={audience.number} />
             <SiteImage
               className="audience-icon"
               src={audience.icon}

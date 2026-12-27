@@ -1,4 +1,11 @@
 {
+  "/apple-touch-icon.png": {
+    "src": "/optimized/7bbc49cee1be2dd0-180.webp",
+    "srcSet": "/optimized/7bbc49cee1be2dd0-180.webp 180w",
+    "width": 180,
+    "height": 180,
+    "color": "rgb(8, 8, 8)"
+  },
   "/arti-boboshko.jpg": {
     "src": "/optimized/1297f6df04ce5a9e-434.webp",
     "srcSet": "/optimized/1297f6df04ce5a9e-434.webp 434w",
@@ -45,6 +52,21 @@
   "/assets/mobile-service-arrow.svg": {
     "src": "/optimized/02b3b2124f1fdc8f.svg"
   },
+  "/assets/privacy/arrow-down.svg": {
+    "src": "/optimized/8e9b4b41fe0e15e4.svg"
+  },
+  "/assets/privacy/cube-large.svg": {
+    "src": "/optimized/65824aad66a113f9.svg"
+  },
+  "/assets/privacy/cube-medium.svg": {
+    "src": "/optimized/3c86c5d1d0a78981.svg"
+  },
+  "/assets/privacy/cube-small.svg": {
+    "src": "/optimized/993d801efcd791a5.svg"
+  },
+  "/assets/privacy/divider.svg": {
+    "src": "/optimized/0c4c99d9c54d831b.svg"
+  },
   "/assets/review-arrow-left.svg": {
     "src": "/optimized/a09b44e0b86bcd44.svg"
   },
@@ -86,6 +108,61 @@
   "/faq-open-arrow.svg": {
     "src": "/optimized/ea858a548a5949e9.svg"
   },
+  "/favicon-16.png": {
+    "src": "/optimized/51736fbd89eb0d88-16.webp",
+    "srcSet": "/optimized/51736fbd89eb0d88-16.webp 16w",
+    "width": 16,
+    "height": 16,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/favicon-192.png": {
+    "src": "/optimized/3da72c3cea1e2c75-192.webp",
+    "srcSet": "/optimized/3da72c3cea1e2c75-192.webp 192w",
+    "width": 192,
+    "height": 192,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/favicon-32.png": {
+    "src": "/optimized/bb92b4511ee37806-32.webp",
+    "srcSet": "/optimized/bb92b4511ee37806-32.webp 32w",
+    "width": 32,
+    "height": 32,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/favicon-48.png": {
+    "src": "/optimized/e0e85dd37ea14417-48.webp",
+    "srcSet": "/optimized/e0e85dd37ea14417-48.webp 48w",
+    "width": 48,
+    "height": 48,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/favicon-512.png": {
+    "src": "/optimized/452d536dd2f56a98-512.webp",
+    "srcSet": "/optimized/452d536dd2f56a98-480.webp 480w, /optimized/452d536dd2f56a98-512.webp 512w",
+    "width": 512,
+    "height": 512,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/favicon-64.png": {
+    "src": "/optimized/86f5ac915086e82e-64.webp",
+    "srcSet": "/optimized/86f5ac915086e82e-64.webp 64w",
+    "width": 64,
+    "height": 64,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/favicon-small.svg": {
+    "src": "/optimized/a9be5482edad181b.svg"
+  },
+  "/favicon-source.png": {
+    "src": "/optimized/3a4a677bb540b77b-320.webp",
+    "srcSet": "/optimized/3a4a677bb540b77b-320.webp 320w",
+    "width": 320,
+    "height": 320,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/favicon.svg": {
+    "src": "/optimized/3b798c2a0a2d80e3.svg"
+  },
   "/landing-live-leads.svg": {
     "src": "/optimized/4485ed8d04663a1d.svg"
   },
@@ -108,6 +185,233 @@
     "srcSet": "/optimized/b43944f93d0b178d-435.webp 435w",
     "width": 435,
     "height": 449,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/organization-logo.png": {
+    "src": "/optimized/5d9dbece40335904-476.webp",
+    "srcSet": "/optimized/5d9dbece40335904-476.webp 476w",
+    "width": 476,
+    "height": 476,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/organization-logo.svg": {
+    "src": "/optimized/01eb2b3037e3d749.svg"
+  },
+  "/projects/custom-tuscany-hover.jpg": {
+    "src": "/optimized/95df336894404730-743.webp",
+    "srcSet": "/optimized/95df336894404730-480.webp 480w, /optimized/95df336894404730-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(120, 56, 40)"
+  },
+  "/projects/custom-tuscany.jpg": {
+    "src": "/optimized/6b51ee5d51379c34-743.webp",
+    "srcSet": "/optimized/6b51ee5d51379c34-480.webp 480w, /optimized/6b51ee5d51379c34-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(248, 248, 248)"
+  },
+  "/projects/ecommerce-kuberg-hover.jpg": {
+    "src": "/optimized/87d75bf2888f2fe1-743.webp",
+    "srcSet": "/optimized/87d75bf2888f2fe1-480.webp 480w, /optimized/87d75bf2888f2fe1-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/ecommerce-kuberg.jpg": {
+    "src": "/optimized/304aa01bf6822270-743.webp",
+    "srcSet": "/optimized/304aa01bf6822270-480.webp 480w, /optimized/304aa01bf6822270-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(248, 136, 56)"
+  },
+  "/projects/kuberg-home.jpg": {
+    "src": "/optimized/f58fd32cecf599bd-1600.webp",
+    "srcSet": "/optimized/f58fd32cecf599bd-480.webp 480w, /optimized/f58fd32cecf599bd-800.webp 800w, /optimized/f58fd32cecf599bd-1200.webp 1200w, /optimized/f58fd32cecf599bd-1600.webp 1600w",
+    "width": 1600,
+    "height": 711,
+    "color": "rgb(248, 152, 56)"
+  },
+  "/projects/strategy-hover-01.jpg": {
+    "src": "/optimized/ccb70de7b42740a1-743.webp",
+    "srcSet": "/optimized/ccb70de7b42740a1-480.webp 480w, /optimized/ccb70de7b42740a1-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(72, 88, 88)"
+  },
+  "/projects/strategy-hover-02.jpg": {
+    "src": "/optimized/cc8fa9dd80ba2dc8-743.webp",
+    "srcSet": "/optimized/cc8fa9dd80ba2dc8-480.webp 480w, /optimized/cc8fa9dd80ba2dc8-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(24, 24, 24)"
+  },
+  "/projects/strategy-hover-03.jpg": {
+    "src": "/optimized/9402f9506855ecb0-743.webp",
+    "srcSet": "/optimized/9402f9506855ecb0-480.webp 480w, /optimized/9402f9506855ecb0-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(24, 24, 24)"
+  },
+  "/projects/strategy-hover-04.jpg": {
+    "src": "/optimized/ca7fbc3796be1883-743.webp",
+    "srcSet": "/optimized/ca7fbc3796be1883-480.webp 480w, /optimized/ca7fbc3796be1883-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/strategy-project-01.jpg": {
+    "src": "/optimized/b212a528c2154b47-743.webp",
+    "srcSet": "/optimized/b212a528c2154b47-480.webp 480w, /optimized/b212a528c2154b47-743.webp 743w",
+    "width": 743,
+    "height": 742,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/strategy-project-02.jpg": {
+    "src": "/optimized/32db35d2ad0ab5cb-743.webp",
+    "srcSet": "/optimized/32db35d2ad0ab5cb-480.webp 480w, /optimized/32db35d2ad0ab5cb-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/strategy-project-03.jpg": {
+    "src": "/optimized/06389224516edfe8-743.webp",
+    "srcSet": "/optimized/06389224516edfe8-480.webp 480w, /optimized/06389224516edfe8-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(168, 168, 168)"
+  },
+  "/projects/strategy-project-04.jpg": {
+    "src": "/optimized/c4bee90f72cad041-743.webp",
+    "srcSet": "/optimized/c4bee90f72cad041-480.webp 480w, /optimized/c4bee90f72cad041-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(232, 232, 232)"
+  },
+  "/projects/uiux-hover-liva-beauty.jpg": {
+    "src": "/optimized/128b1f8a61af29a3-743.webp",
+    "srcSet": "/optimized/128b1f8a61af29a3-480.webp 480w, /optimized/128b1f8a61af29a3-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(104, 104, 88)"
+  },
+  "/projects/uiux-hover-schooltogo.jpg": {
+    "src": "/optimized/36e039e510ae81df-743.webp",
+    "srcSet": "/optimized/36e039e510ae81df-480.webp 480w, /optimized/36e039e510ae81df-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(120, 120, 120)"
+  },
+  "/projects/uiux-liva-beauty.jpg": {
+    "src": "/optimized/c72ec4f324f72eb6-742.webp",
+    "srcSet": "/optimized/c72ec4f324f72eb6-480.webp 480w, /optimized/c72ec4f324f72eb6-742.webp 742w",
+    "width": 742,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/uiux-schooltogo.jpg": {
+    "src": "/optimized/12465b37b8e13304-743.webp",
+    "srcSet": "/optimized/12465b37b8e13304-480.webp 480w, /optimized/12465b37b8e13304-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(136, 136, 136)"
+  },
+  "/projects/wix-kyiv-energy-hover.jpg": {
+    "src": "/optimized/15201de4a08cb38b-743.webp",
+    "srcSet": "/optimized/15201de4a08cb38b-480.webp 480w, /optimized/15201de4a08cb38b-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/wix-kyiv-energy.jpg": {
+    "src": "/optimized/80f4f593210f2cfa-743.webp",
+    "srcSet": "/optimized/80f4f593210f2cfa-480.webp 480w, /optimized/80f4f593210f2cfa-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/wix-panegrip-hover.jpg": {
+    "src": "/optimized/fcbd41ee7c3009c7-743.webp",
+    "srcSet": "/optimized/fcbd41ee7c3009c7-480.webp 480w, /optimized/fcbd41ee7c3009c7-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/wix-panegrip.jpg": {
+    "src": "/optimized/f0722dad1fa09fb5-743.webp",
+    "srcSet": "/optimized/f0722dad1fa09fb5-480.webp 480w, /optimized/f0722dad1fa09fb5-743.webp 743w",
+    "width": 743,
+    "height": 743,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/work-project-01.jpg": {
+    "src": "/optimized/e5bfa71002490f3a-895.webp",
+    "srcSet": "/optimized/e5bfa71002490f3a-480.webp 480w, /optimized/e5bfa71002490f3a-800.webp 800w, /optimized/e5bfa71002490f3a-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/work-project-02.jpg": {
+    "src": "/optimized/17760543629bc6ef-895.webp",
+    "srcSet": "/optimized/17760543629bc6ef-480.webp 480w, /optimized/17760543629bc6ef-800.webp 800w, /optimized/17760543629bc6ef-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(248, 248, 248)"
+  },
+  "/projects/work-project-03.jpg": {
+    "src": "/optimized/98275f373c398d95-895.webp",
+    "srcSet": "/optimized/98275f373c398d95-480.webp 480w, /optimized/98275f373c398d95-800.webp 800w, /optimized/98275f373c398d95-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/work-project-04.jpg": {
+    "src": "/optimized/319740ffdd7fdeb6-895.webp",
+    "srcSet": "/optimized/319740ffdd7fdeb6-480.webp 480w, /optimized/319740ffdd7fdeb6-800.webp 800w, /optimized/319740ffdd7fdeb6-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(248, 136, 56)"
+  },
+  "/projects/work-project-05.jpg": {
+    "src": "/optimized/f52d0deae148b803-895.webp",
+    "srcSet": "/optimized/f52d0deae148b803-480.webp 480w, /optimized/f52d0deae148b803-800.webp 800w, /optimized/f52d0deae148b803-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(152, 152, 152)"
+  },
+  "/projects/work-project-06.jpg": {
+    "src": "/optimized/64837045f6fc7712-895.webp",
+    "srcSet": "/optimized/64837045f6fc7712-480.webp 480w, /optimized/64837045f6fc7712-800.webp 800w, /optimized/64837045f6fc7712-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/work-project-07.jpg": {
+    "src": "/optimized/f4d22c702703eb57-895.webp",
+    "srcSet": "/optimized/f4d22c702703eb57-480.webp 480w, /optimized/f4d22c702703eb57-800.webp 800w, /optimized/f4d22c702703eb57-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/work-project-08.jpg": {
+    "src": "/optimized/63cdcaa9f777b77b-895.webp",
+    "srcSet": "/optimized/63cdcaa9f777b77b-480.webp 480w, /optimized/63cdcaa9f777b77b-800.webp 800w, /optimized/63cdcaa9f777b77b-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(120, 56, 40)"
+  },
+  "/projects/work-project-09.jpg": {
+    "src": "/optimized/a93b41a9f0f9407a-895.webp",
+    "srcSet": "/optimized/a93b41a9f0f9407a-480.webp 480w, /optimized/a93b41a9f0f9407a-800.webp 800w, /optimized/a93b41a9f0f9407a-895.webp 895w",
+    "width": 895,
+    "height": 550,
+    "color": "rgb(8, 8, 8)"
+  },
+  "/projects/work-project-10.jpg": {
+    "src": "/optimized/c4d98c24bc11fcfd-895.webp",
+    "srcSet": "/optimized/c4d98c24bc11fcfd-480.webp 480w, /optimized/c4d98c24bc11fcfd-800.webp 800w, /optimized/c4d98c24bc11fcfd-895.webp 895w",
+    "width": 895,
+    "height": 550,
     "color": "rgb(8, 8, 8)"
   },
   "/site-monitor.svg": {

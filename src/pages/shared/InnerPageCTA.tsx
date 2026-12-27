@@ -4,11 +4,12 @@ import { AppLink } from "../../components/ui/AppLink";
 function IsometricCube({ x, y, size, colors }: { x: number; y: number; size: number; colors: [string, string, string] }) {
   // Equal-length edges along the three isometric axes: +30°, +150° and vertical.
   const halfWidth = Math.sqrt(3) * size / 2;
-  return <g transform={`translate(${x} ${y})`}>
+  // The outer group is a motion handle; the inner group keeps the SVG position.
+  return <g className="ic-cube"><g transform={`translate(${x} ${y})`}>
     <path d={`M0 0 ${halfWidth} ${size / 2} 0 ${size} ${-halfWidth} ${size / 2}Z`} fill={colors[0]} />
     <path d={`M${-halfWidth} ${size / 2} 0 ${size} 0 ${size * 2} ${-halfWidth} ${size * 1.5}Z`} fill={colors[1]} />
     <path d={`M0 ${size} ${halfWidth} ${size / 2} ${halfWidth} ${size * 1.5} 0 ${size * 2}Z`} fill={colors[2]} />
-  </g>;
+  </g></g>;
 }
 
 export function Cubes({ pair = false }: { pair?: boolean }) {

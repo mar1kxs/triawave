@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes } from "react";
 
 export function navigate(path: string) {
-  const url = new URL(path, window.location.origin);
+  const url = new URL(path, window.location.href);
   if (window.location.href !== url.href) window.history.pushState({}, "", url);
   window.dispatchEvent(new PopStateEvent("popstate"));
 }

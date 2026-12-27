@@ -8,7 +8,7 @@ import { AppLink } from "../../components/ui/AppLink";
 import MathGrid from "../../components/ui/MathGrid/MathGrid";
 import { InnerPageCTA, InnerSectionLabel } from "../shared/InnerPageCTA";
 import { DELIVERABLES, STRATEGY_AUDIENCES, STRATEGY_FAQ, STRATEGY_STEPS } from "./content";
-import { useDeliverableMotion } from "./useDeliverableMotion";
+import { useDeliverableMotion } from "../shared/useDeliverableMotion";
 import { StrategyFaqItem } from "./StrategyFaqItem";
 import { StrategyCubes } from "./StrategyCubes";
 import { UiUxHeroCubes } from "./UiUxHeroCubes";

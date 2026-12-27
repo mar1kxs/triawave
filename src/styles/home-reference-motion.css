@@ -1,0 +1,104 @@
+/* Homepage motion stays within the existing layout. */
+.hm-hero-scan,
+.hm-select,
+.hm-progress { display: none; }
+
+.home-page .hero-art > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-page .process-strip-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.home-page .hm-marquee,
+.home-page .process-strip-sequence {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.home-page .hm-marquee-clone { display: none; }
+.home-page .process-strip-track-mobile { animation: none; }
+.home-page .process-strip-track-desktop,
+.home-page .process-strip-track-mobile {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.home-page .process-strip-track-desktop::-webkit-scrollbar,
+.home-page .process-strip-track-mobile::-webkit-scrollbar { display: none; }
+
+/* Avoid repainting a blurred backdrop on every scroll frame. */
+.site-header { background: #080809; }
+.site-header::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: transparent;
+}
+.home-project-tags span,
+.service-project-card-tags span,
+.work-project-tags span {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(25, 23, 28, .72);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.hm-on .hm-progress,
+  html.hm-m .km-progress {
+    display: block;
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    pointer-events: none;
+  }
+  html.hm-on .hm-progress span,
+  html.hm-m .km-progress span {
+    display: block;
+    height: 100%;
+    background: var(--pink);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  html.hm-on .ha-cube-in,
+  html.hm-m .ha-cube-in,
+  html.hm-on .home-page .ic-cube,
+  html.hm-m .home-page .ic-cube {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  html.hm-on .home-page .outcome,
+  html.hm-m .home-page .outcome { position: relative; }
+  html.hm-on .home-page .outcome::after,
+  html.hm-m .home-page .outcome::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--pink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 650ms cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
+  }
+  html.hm-on .home-page .outcome.hm-in::after,
+  html.hm-m .home-page .outcome.km-in::after { transform: scaleX(1); }
+}

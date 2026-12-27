@@ -49,6 +49,9 @@ export function SitePreloader() {
       waitingForLoad = false;
       setHold(false);
       setOpen(true);
+      // Lets page motion start its intro while the curtain lifts.
+      (window as Window & { TW_PRELOADER_OPENED?: boolean }).TW_PRELOADER_OPENED = true;
+      window.dispatchEvent(new Event("tw:preloader-open"));
       window.removeEventListener("load", onLoad);
       removeLock();
       try {

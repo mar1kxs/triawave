@@ -1,20 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import AboutPage from "../pages/about/AboutPage";
-import HomePage from "../pages/home/HomePage";
-import WorkPage from "../pages/work/WorkPage";
-import StrategyPage from "../pages/strategy/StrategyPage";
-import WixPage, { WebflowPage } from "../pages/wix/WixPage";
-import UiUxPage from "../pages/uiux/UiUxPage";
-import CustomWebDevelopmentPage from "../pages/custom/CustomWebDevelopmentPage";
-import EcommerceDevelopmentPage from "../pages/commerce/EcommerceDevelopmentPage";
-import LandingPage from "../pages/landing/LandingPage";
-import WebsiteSupportPage from "../pages/support/WebsiteSupportPage";
+import type { ComponentType } from "react";
+import { loadPage } from "./pageLoader";
 import { PlaceholderPage } from "../pages/placeholder/PlaceholderPage";
-import PrivacyPage from "../pages/privacy/PrivacyPage";
 import NotFoundPage from "../pages/not-found/NotFoundPage";
 import { normalizePath, routeForPath, screenTitleForPath } from "../config/routes";
 import { applySeo } from "./seo";
-import { usePageMotion } from "../lib/motion/usePageMotion";
+import { PageMotion } from "../lib/motion/PageMotion";
 import { scrollToDestination, startSmoothScroll, targetForHash } from "../lib/motion/smoothScroll";
 import CookieConsent from "../components/layout/CookieConsent";
 import CustomCursor from "../components/ui/CustomCursor";
@@ -35,13 +26,23 @@ function CookiePolicyPage() {
   </main>;
 }
 
-export default function App({ initialPath }: { initialPath?: string }) {
+export default function App({ initialPath, initialPage }: { initialPath?: string; initialPage: ComponentType | null }) {
+  const [Page, setPage] = useState<ComponentType | null>(() => initialPage);
   const [path, setPath] = useState(() => normalizePath(
     initialPath ?? (typeof window === "undefined" ? "/" : window.location.pathname),
   ));
   const currentPath = useRef(path);
   currentPath.current = path;
-  usePageMotion(path);
+
+  useEffect(() => {
+    const syncVisibility = () => document.documentElement.classList.toggle("page-hidden", document.hidden);
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", syncVisibility);
+      document.documentElement.classList.remove("page-hidden");
+    };
+  }, []);
 
   useEffect(() => {
     applySeo(path);
@@ -64,39 +65,43 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   useEffect(() => {
     let frame = 0;
-    const onNavigation = () => {
+    let navigation = 0;
+    const onNavigation = async () => {
+      const request = ++navigation;
       const previousPath = currentPath.current;
       const nextPath = normalizePath(window.location.pathname);
-      currentPath.current = nextPath;
-      setPath(nextPath);
+      if (previousPath !== nextPath) {
+        try {
+          const nextPage = await loadPage(nextPath);
+          if (request !== navigation) return;
+          currentPath.current = nextPath;
+          setPage(() => nextPage);
+          setPath(nextPath);
+        } catch {
+          window.location.reload();
+          return;
+        }
+      }
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => requestAnimationFrame(() => {
-        const target = targetForHash(window.location.hash);
-        scrollToDestination(target ?? 0, previousPath !== nextPath || !target);
-      }));
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          const target = targetForHash(window.location.hash);
+          scrollToDestination(target ?? 0, previousPath !== nextPath || !target);
+        });
+      });
     };
     window.addEventListener("popstate", onNavigation);
     return () => {
+      navigation++;
       cancelAnimationFrame(frame);
       window.removeEventListener("popstate", onNavigation);
     };
   }, []);
 
   let page;
-  if (path === "/") page = <HomePage />;
-  else if (path === "/about") page = <AboutPage />;
-  else if (path === "/work") page = <WorkPage />;
-  else if (path === "/privacy-policy") page = <PrivacyPage />;
+  if (Page) page = <Page />;
   else if (path === "/cookie-policy") page = <CookiePolicyPage />;
-  else if (path === "/services/website-strategy") page = <StrategyPage />;
-  else if (path === "/services/wix-studio-development") page = <WixPage />;
-  else if (path === "/services/webflow-development") page = <WebflowPage />;
-  else if (path === "/services/ui-ux-web-design") page = <UiUxPage />;
-  else if (path === "/services/custom-web-development") page = <CustomWebDevelopmentPage />;
-  else if (path === "/services/e-commerce-development") page = <EcommerceDevelopmentPage />;
-  else if (path === "/services/landing-page-design-development") page = <LandingPage />;
-  else if (path === "/services/website-support-optimization") page = <WebsiteSupportPage />;
   else if (routeForPath(path)) page = <PlaceholderPage title={screenTitleForPath(path)} />;
   else page = <NotFoundPage />;
-  return <>{page}<CookieConsent path={path} /><CustomCursor /></>;
+  return <>{page}<PageMotion path={path} /><CookieConsent path={path} /><CustomCursor /></>;
 }

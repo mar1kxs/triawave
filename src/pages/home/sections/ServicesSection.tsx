@@ -1,6 +1,7 @@
 import { MotionHeading } from "../../../components/ui/MotionHeading";
 import { AppLink } from "../../../components/ui/AppLink";
 import { SectionHead } from "../../../components/ui/SectionHead";
+import { MotionNumber } from "../../../components/ui/MotionNumber";
 import { SERVICES } from "../../../content/services";
 
 export function ServicesSection() {
@@ -12,7 +13,7 @@ export function ServicesSection() {
         {SERVICES.map((service) => {
           return (
             <AppLink className="service-row" href={service.path} key={service.path}>
-              <span>{service.number}</span>
+              <MotionNumber value={service.number} />
               <h3>{service.title}</h3>
               <p>{service.description}</p>
               <span className="service-arrow" aria-hidden="true" />

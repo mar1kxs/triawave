@@ -8,6 +8,7 @@ import { StartProjectButton } from "../components/StartProjectButton";
 export function HomeHero() {
   return (
     <section className="home-hero grid-field">
+      <span className="hm-hero-scan" aria-hidden="true" />
       <SiteImage className="hero-shade" src="/assets/hero-shade-left.svg" alt="" aria-hidden="true" width="1457" height="1455" />
       <div className="hero-copy">
         <div className="eyebrow">01 / Hero — Three minds / one direction</div>
@@ -22,7 +23,7 @@ export function HomeHero() {
       <div className="hero-meta">
         <span>Independent digital studio</span>
         <span>Europe / Worldwide</span>
-        <span>Scroll to explore ↓</span>
+        <span>Scroll to explore <span className="hm-scroll-arrow">↓</span></span>
       </div>
     </section>
   );

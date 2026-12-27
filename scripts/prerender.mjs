@@ -8,6 +8,7 @@ import {
   SEO_ROUTES,
   canonicalForPath,
   render,
+  pageEntryForPath,
   robotsForRoute,
   seoForPath,
   socialImageForPath,
@@ -18,6 +19,23 @@ const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const distDir = join(projectRoot, "dist");
 
 const template = await readFile(join(distDir, "index.html"), "utf8");
+const manifest = JSON.parse(await readFile(join(distDir, ".vite/manifest.json"), "utf8"));
+
+function preloadForPath(path) {
+  const entry = pageEntryForPath(path);
+  const seen = new Set();
+  function visit(key) {
+    if (!key || seen.has(key) || !manifest[key]) return;
+    seen.add(key);
+    for (const dependency of manifest[key].imports ?? []) visit(dependency);
+  }
+  visit(entry);
+  return [...seen]
+    .map(key => manifest[key])
+    .filter(chunk => !chunk.isEntry)
+    .map(chunk => `<link rel="modulepreload" href="/${chunk.file}" />`)
+    .join("\n    ");
+}
 
 const escapeHtml = (value) =>
   value
@@ -71,10 +89,12 @@ function outputPath(path) {
 }
 
 async function writeRoute(path) {
-  const appHtml = render(path);
+  const appHtml = await render(path);
 
   const html = template
     .replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, headForPath(path))
+    .replace("</head>", `    ${preloadForPath(path)}\n  </head>`)
+    .replace('<html lang="en">', `<html lang="en" data-prerender-path="${escapeHtml(path)}">`)
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
   const destination = outputPath(path);

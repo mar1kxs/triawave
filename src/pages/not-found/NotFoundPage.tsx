@@ -1,6 +1,6 @@
 import { Header } from "../../components/layout/Header/Header";
 import { AppLink } from "../../components/ui/AppLink";
-import { PrivacyBrand } from "../privacy/PrivacyPage";
+import { PrivacyBrand } from "../privacy/PrivacyBrand";
 import "./not-found.css";
 
 export default function NotFoundPage() {

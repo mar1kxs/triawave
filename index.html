@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      if (/^\/services\/webflow-development\/?$/.test(location.pathname) &&
+          matchMedia("(min-width: 901px)").matches &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          new URLSearchParams(location.search).get("motion") !== "off") {
+        document.documentElement.classList.add("wf-pending");
+        setTimeout(() => document.documentElement.classList.remove("wf-pending"), 7000);
+      }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050506" />

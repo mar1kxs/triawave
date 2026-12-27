@@ -553,7 +553,7 @@ img {
   overflow-wrap: anywhere;
 }
 
-.section-head span:last-child {
+.section-head > span:last-child {
   color: var(--muted);
 }
 
@@ -708,7 +708,7 @@ img {
   margin-top: -1px;
 }
 
-.light-section .section-head span:last-child {
+.light-section .section-head > span:last-child {
   color: #615b62;
 }
 
@@ -2192,7 +2192,7 @@ img {
   .testimonial-controls {
     margin-left: 0;
   }
-  .section-head span:last-child {
+  .section-head > span:last-child {
     text-align: right;
   }
 }

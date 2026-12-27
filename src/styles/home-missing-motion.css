@@ -1,0 +1,330 @@
+/* Home-only motion states. */
+.hm-hero-scan, .hm-dock, .work-rail-meta { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 901px) {
+  /* Hero: one scan line passes over the grid during the intro. */
+  html.hm-on .hm-hero-scan {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--pink) 30%, #ffd1e7 50%, var(--pink) 70%, transparent);
+    box-shadow: 0 0 18px 2px #f82b9366;
+  }
+  html.hm-on .home-hero .hero-copy {
+    will-change: translate, opacity;
+  }
+  html.hm-on .hero-art-svg {
+    overflow: visible;
+  }
+  html.hm-on .ha-cube-in,
+  html.hm-on .ha-cube {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  html.hm-on .hm-scroll-arrow {
+    display: inline-block;
+    animation: hm-arrow 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  /* Process strip becomes a scroll-steered marquee. */
+  html.hm-on .process-strip-track-desktop {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent);
+  }
+  html.hm-on .hm-marquee {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  html.hm-on .hm-marquee .process-strip-sequence {
+    flex: 0 0 auto;
+    padding-right: clamp(10px, 1vw, 18px);
+  }
+  html.hm-on .hm-marquee-clone {
+    display: flex;
+  }
+  html.hm-on .process-strip-label .process-strip-item i.hm-loop-dash {
+    display: inline;
+  }
+
+  /* Work: parallax room for images. */
+  html.hm-on .home-page .work-image img {
+    scale: 1.12;
+    will-change: translate;
+  }
+  /* Audience: the grid rules are drawn instead of appearing as borders. */
+  html.hm-on .home-page .audience-grid {
+    position: relative;
+  }
+  html.hm-on .home-page .audience-card {
+    border-color: transparent;
+  }
+  html.hm-on .home-page .audience-grid::before,
+  html.hm-on .home-page .audience-grid::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background: rgba(5, 5, 6, 0.24);
+    transition: transform 1400ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  html.hm-on .home-page .audience-grid::before {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  html.hm-on .home-page .audience-grid::after {
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition-delay: 200ms;
+  }
+  html.hm-on .home-page .audience-grid.hm-in::before { transform: scaleY(1); }
+  html.hm-on .home-page .audience-grid.hm-in::after { transform: scaleX(1); }
+
+  /* Audience edge settles from a steep angle as the section arrives. */
+  html.hm-on .home-page .audience-section {
+    clip-path: polygon(0 var(--hm-slant, 40px), 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Services: titles step forward on hover. */
+  html.hm-on .home-page .service-row h3 {
+    transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html.hm-on .home-page .service-row:hover h3 { translate: 14px 0; }
+  }
+
+  /* Process: a continuous line fills with scroll. */
+  html.hm-on .home-page .process-track::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--pink);
+    box-shadow: 0 0 10px #f82b9380;
+    transform: scaleY(var(--hm-process, 0));
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  /* CTA: cubes are motion handles; the accent words catch a light sweep. */
+  html.hm-on .home-page .inner-cubes svg {
+    overflow: visible;
+  }
+  html.hm-on .home-page .ic-cube {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  html.hm-on .home-page .inner-cta h2.hm-in span {
+    background: linear-gradient(100deg, var(--pink) 40%, #ffd6ea 50%, var(--pink) 60%) 100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hm-sheen 2.4s cubic-bezier(0.65, 0, 0.35, 1) 1 forwards;
+  }
+}
+  html.hm-m .hm-hero-scan {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--pink) 30%, #ffd1e7 50%, var(--pink) 70%, transparent);
+    box-shadow: 0 0 14px 2px #f82b9366;
+  }
+  html.hm-m .ha-cube,
+  html.hm-m .ha-cube-in {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  html.hm-m .home-page .process-strip-label { will-change: transform; }
+
+  /* Process line fills with scroll. */
+  html.hm-m .home-page .process-track { position: relative; }
+  html.hm-m .home-page .process-track::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--pink);
+    box-shadow: 0 0 8px #f82b9380;
+    transform: scaleY(var(--hm-process, 0));
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  /* CTA cubes and sheen. */
+  html.hm-m .home-page .ic-cube { transform-box: fill-box; transform-origin: center; }
+  html.hm-m .home-page .inner-cubes svg { overflow: visible; }
+  html.hm-m .home-page .inner-cta h2.km-in span {
+    background: linear-gradient(100deg, var(--pink) 40%, #ffd6ea 50%, var(--pink) 60%) 100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hm-sheen 2.4s cubic-bezier(0.65, 0, 0.35, 1) 1 forwards;
+  }
+}
+@keyframes hm-arrow { 0%,100% { transform: translateY(-2px); opacity:.6; } 50% { transform:translateY(4px); opacity:1; } }
+@keyframes hm-sheen { to { background-position:0 0; } }
+@media (max-width: 700px) {
+  .home-page .work-grid {
+    display: flex;
+    gap: 14px;
+    margin: 0 calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-pad);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .home-page .work-grid::-webkit-scrollbar { display: none; }
+  .home-page .work-grid > .work-card,
+  .home-page .work-grid > .work-card.work-1,
+  .home-page .work-grid > .work-card.work-3 {
+    flex: 0 0 84%;
+    margin: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .home-page .work-card + .work-card { margin-top: 0; }
+  .home-page .work-card .work-image,
+  .home-page .work-card.work-1 .work-image { aspect-ratio: 4 / 5; }
+  .home-page .work-rail-meta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    margin-top: 26px;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .home-page .work-rail-count b { color: var(--white); font-weight: 500; }
+  .home-page .work-rail-bar {
+    position: relative;
+    height: 1px;
+    background: rgba(247, 243, 240, 0.18);
+    overflow: hidden;
+  }
+  .home-page .work-rail-bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--pink);
+    transform: scaleX(0.25);
+    transform-origin: left center;
+    transition: transform 120ms linear;
+  }
+  .home-page .work-rail-hint::after {
+    content: "→";
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--pink);
+  }
+
+  /* ---------- Floating CTA dock ---------- */
+  .home-page .hm-dock {
+    display: inline-flex;
+    position: fixed;
+    z-index: 45;
+    left: var(--page-pad);
+    right: var(--page-pad);
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 18px;
+    background: var(--pink);
+    color: #fff;
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 14px 34px -12px rgba(248, 43, 147, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(100% + 24px));
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease, visibility 0s linear 520ms;
+  }
+  .home-page .hm-dock.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease, visibility 0s;
+  }
+  .home-page .hm-dock > span { font-size: 18px; letter-spacing: 0; }
+  .home-page .hm-dock:active { transform: scale(0.98); }
+
+
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+ html.hm-m .home-page .process-strip-track-mobile { display:flex; width:max-content; animation:home-process-marquee 24s linear infinite; }
+ html.hm-m .home-page .process-strip-track-mobile .process-strip-sequence { flex:0 0 auto; padding-right:22px; gap:22px; }
+}
+html.home-motion-static .home-page .hm-dock { transition:none; }
+
+/* Keep the static strip readable and pause the decorative loops offscreen. */
+.home-page .hm-marquee .process-strip-sequence + .process-strip-sequence,
+.home-page .process-strip-track-mobile .process-strip-sequence + .process-strip-sequence { display: none; }
+html.hm-on .home-page .hm-marquee .process-strip-sequence + .process-strip-sequence { display: flex; }
+html.hm-on .home-page .process-strip-track-desktop { overflow: hidden; }
+html.hm-on .home-page .home-hero:not(.hm-hero-visible) .hm-scroll-arrow,
+.page-hidden .home-page .hm-scroll-arrow,
+.page-hidden .home-page .process-strip-track-mobile { animation-play-state: paused; }
+html.hm-m .home-page .hm-progress {
+  display: block;
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+}
+html.hm-m .home-page .hm-progress span {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  transform-origin: left center;
+}
+@media (max-width: 700px) {
+  .home-page .home-hero .hero-art {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: var(--page-pad);
+    width: min(18vw, 68px);
+    pointer-events: none;
+  }
+  html.hm-m .home-page .process-strip-track-mobile {
+    max-width: none;
+    overflow: visible;
+  }
+  html.hm-m .home-page .process-strip-track-mobile .process-strip-sequence + .process-strip-sequence { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hm-dock { transition: none; }
+}

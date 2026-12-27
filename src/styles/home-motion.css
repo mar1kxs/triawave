@@ -33,7 +33,31 @@ html.lenis {
   transform-origin: left bottom;
 }
 
+.motion-number {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.motion-number__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Server HTML and no-JS pages are visible; WAAPI only animates entering content. */
+[data-motion-reveal] { transition: none !important; }
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-art-depth] img {
+    translate: 0 var(--art-depth-y, 0px);
+    scale: 1.035;
+  }
+}
+
 .home-page .reveal,
 .home-page .reveal.is-shown {
   opacity: 1;
@@ -94,6 +118,42 @@ html.lenis {
   transform: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.home-motion-static) .home-page .process-scroll .process-track::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 1px;
+    height: 100%;
+    background: var(--pink);
+    transform: scaleY(var(--process-progress, 0));
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  html:not(.home-motion-static) .home-page .process-scroll .process-step::after { display: none; }
+  html:not(.home-motion-static) .home-page .process-scroll .process-step::before {
+    opacity: .5;
+    transform: scale(.85);
+    transition: opacity 400ms ease, transform 400ms cubic-bezier(.22, 1, .36, 1), background-color 400ms ease;
+  }
+  html:not(.home-motion-static) .home-page .process-scroll .process-step.active::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+  html:not(.home-motion-static) .home-page .process-scroll .process-step > * {
+    opacity: .72;
+    transform: translateX(6px);
+    transition: opacity 400ms ease, transform 500ms cubic-bezier(.22, 1, .36, 1);
+  }
+  html:not(.home-motion-static) .home-page .process-scroll .process-step.active > * {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
 
 .home-motion-static .home-page .button:hover {
@@ -108,5 +168,14 @@ html.lenis {
     transform: none;
     box-shadow: none;
   }
+  }
+}
+/* Only hydrated, below-fold motion triggers are hidden. Server HTML stays visible. */
+[data-home-motion-pending] { opacity: 0 !important; }
+[data-home-motion-pending]:focus-within { opacity: 1 !important; }
+[data-artwork-ready="false"] { visibility: hidden !important; }
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html.hm-m .process-strip:not([data-motion-visible]) .process-strip-track-mobile {
+    animation-play-state: paused;
   }
 }

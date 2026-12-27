@@ -1,3 +1,4 @@
+import { useHoverArtwork } from "../../components/ui/HoverArtwork";
 import { projectsFor, projectPresentation } from "../../data/projects";
 import { DiagonalArrow } from "../../components/ui/DiagonalArrow";
 import { WorkProjectImages } from "./WorkProjectImages";
@@ -25,20 +26,21 @@ function WorkProjectCard({ project, eager = false, onElement, tabIndex }: {
   onElement?: RefCallback<HTMLElement>;
   tabIndex?: number;
 }) {
+  const hover = useHoverArtwork(true);
   const { title, alt, tags } = projectPresentation(project, "work");
   const label = `${title}. ${tags.join(", ")}. ${alt}`;
   const children = <>
-    <WorkProjectImages project={project} eager={eager} />
+    <WorkProjectImages project={project} eager={eager} showHover={hover.requested} />
     <span className="work-project-title" aria-hidden="true">{title}</span>
     <div className="work-project-tags" aria-hidden="true">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
   </>;
   const href = PROJECT_WEBSITE_LINKS[project.id];
 
   return href
-    ? <a ref={onElement} tabIndex={tabIndex} className="work-page-placeholder" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} Opens project in a new tab`}>
+    ? <a {...hover.handlers} ref={onElement} tabIndex={tabIndex} className="work-page-placeholder" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} Opens project in a new tab`}>
         {children}
       </a>
-    : <div ref={onElement} tabIndex={tabIndex} className="work-page-placeholder" role="img" aria-label={label}>
+    : <div {...hover.handlers} ref={onElement} tabIndex={tabIndex} className="work-page-placeholder" role="img" aria-label={label}>
         {children}
       </div>;
 }

@@ -24,7 +24,7 @@ export function AboutHeroPhysics() {
     let spin = 0.9;
     let x = -42, y = 0, vx = 156, vy = 93;
     let flash = 0, hitX = 0, hitY = 0;
-    let request = 0, previous = 0, accumulator = 0;
+    let request = 0, previous = 0, accumulator = 0, lastDraw = 0;
     let inView = false;
 
     function draw() {
@@ -91,6 +91,11 @@ export function AboutHeroPhysics() {
     }
 
     function tick(time: number) {
+      if (lastDraw && time - lastDraw < 33) {
+        request = requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw = time;
       accumulator += previous ? Math.min((time - previous) / 1000, 0.05) : 0;
       previous = time;
       while (accumulator >= 1 / 120) {
@@ -104,6 +109,7 @@ export function AboutHeroPhysics() {
     function sync() {
       cancelAnimationFrame(request);
       previous = 0;
+      lastDraw = 0;
       accumulator = 0;
       if (isMotionDisabled()) {
         angle = Math.PI / 4; rotation = Math.PI / 12;

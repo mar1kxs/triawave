@@ -2,6 +2,7 @@ import { SiteImage } from "../../../components/ui/SiteImage";
 import { SectionHead } from "../../../components/ui/SectionHead";
 import { Reveal } from "../../../components/ui/Reveal";
 import { APPROACH } from "../content";
+import { MotionNumber } from "../../../components/ui/MotionNumber";
 
 export function ApproachSection() {
   return (
@@ -16,7 +17,7 @@ export function ApproachSection() {
         <div className="approach-list">
           {APPROACH.map((item, index) => (
             <Reveal className="approach-row" key={item.title}>
-              <span>{item.number}/</span><div><h3>{item.title}</h3><p>{item.copy}</p></div><b className={`shape shape-${index + 1}`} />
+              <span><MotionNumber value={item.number} />/</span><div><h3>{item.title}</h3><p>{item.copy}</p></div><b className={`shape shape-${index + 1}`} />
             </Reveal>
           ))}
         </div>

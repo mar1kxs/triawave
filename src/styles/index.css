@@ -1,5 +1,5 @@
-/* Preserve cascade order: base styles followed by measured design overrides. */
 @import "lenis/dist/lenis.css";
+/* Preserve cascade order: base styles followed by measured design overrides. */
 @import "./base.css";
 @import "../pages/shared/inner-pages.css";
 @import "../pages/shared/service-sections.css";
@@ -10,6 +10,35 @@
 @import "./shared-fidelity.css";
 @import "./about-fidelity.css";
 @import "./home-motion.css";
+@import "./home-reference-motion.css";
+@import "./home-missing-motion.css";
 @import "../pages/shared/service-pages-adaptive.css";
 @import "./mobile.css";
 @import "./touch-active.css";
+
+.page-hidden .strategy-project-track,
+.page-hidden .referral-bar__track {
+  animation-play-state: paused !important;
+}
+
+html.home-motion-static,
+html.home-motion-static * {
+  scroll-behavior: auto !important;
+}
+html.home-motion-static *,
+html.home-motion-static *::before,
+html.home-motion-static *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+html.home-motion-static .referral-bar__track {
+  animation: none !important;
+  width: auto;
+}
+html.home-motion-static .referral-bar__message {
+  white-space: normal;
+}
+html.home-motion-static .referral-bar__duplicate {
+  display: none;
+}
