@@ -9,6 +9,14 @@
         document.documentElement.classList.add("wf-pending");
         setTimeout(() => document.documentElement.classList.remove("wf-pending"), 7000);
       }
+      /* Hold only the hero artwork until its live version can assemble it. */
+      const liveArt = location.pathname.match(/^\/services\/(website-strategy|ui-ux-web-design|wix-studio-development|e-commerce-development|custom-web-development|landing-page-design-development|website-support-optimization)\/?$/);
+      if (liveArt && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          new URLSearchParams(location.search).get("motion") !== "off" &&
+          (/^(website-strategy|ui-ux-web-design)$/.test(liveArt[1]) || matchMedia("(min-width: 901px)").matches)) {
+        document.documentElement.classList.add("art-pending");
+        setTimeout(() => document.documentElement.classList.remove("art-pending"), 7000);
+      }
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

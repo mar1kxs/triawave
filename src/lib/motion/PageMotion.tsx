@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { usePageMotion } from "./usePageMotion";
 import { useServiceChoreography } from "./useServiceChoreography";
 import { useClosingCtaMotion } from "./useClosingCtaMotion";
+import { useIllustrationMotion } from "./useIllustrationMotion";
 
 const desktopQuery = "(min-width: 901px)";
 const subscribe = (notify: () => void) => {
@@ -21,6 +22,7 @@ export function PageMotion({ path }: { path: string }) {
 function PageMotionEffect({ path, desktop }: { path: string; desktop: boolean }) {
   useServiceChoreography(path, desktop);
   useClosingCtaMotion(path);
+  useIllustrationMotion(path);
   usePageMotion(path);
   return null;
 }

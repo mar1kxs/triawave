@@ -1,5 +1,6 @@
 import { createAmbientLoop } from "../../../lib/motion/ambient";
 import { positionHeroLines, resetHeroLines } from "./heroLines";
+import { createHeroSignals } from "./heroSignals";
 import { deferMotion, observeMotionUnits, type PreparedMotion } from "../../../lib/motion/deferred";
 import { subscribeToScrollUpdates } from "../../../lib/motion/smoothScroll";
 import { PRELOADER_OPEN_EVENT } from "../../../lib/motion/heroIntro";
@@ -478,6 +479,8 @@ export function startDesktopMotion(root: HTMLElement) {
   const cubeGroups = heroSvg ? all<SVGGElement>(".ha-cube", heroSvg) : [];
   const heroLines = heroSvg ? all<SVGPathElement>(".ha-line", heroSvg) : [];
   cleanups.push(() => resetHeroLines(heroLines));
+  const signals = heroSvg ? createHeroSignals(heroSvg) : null;
+  cleanups.push(() => signals?.dispose());
   const cubeDepth = [
     { float: 9, speed: 0.00062, phase: 0, mouse: 22 },
     { float: 12, speed: 0.00051, phase: 2.1, mouse: 40 },
@@ -531,6 +534,7 @@ export function startDesktopMotion(root: HTMLElement) {
         return [ox, oy];
       });
       positionHeroLines(heroLines, offsets);
+      signals?.tick(now, offsets);
     }
 
     if (cta && ctaCubes.length && visible.has(cta)) {

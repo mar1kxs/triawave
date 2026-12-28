@@ -79,6 +79,7 @@ export function AboutHeroPhysics() {
           vy -= impulse * ny;
           spin = Math.max(-3.2, Math.min(3.2, spin - impulse * arm / inertia));
           hitX = cx; hitY = cy; flash = 1;
+          svg!.dispatchEvent(new Event("triawave:impact"));
         }
       }
       // Restore translation promptly after impacts so the cube stays light and lively.

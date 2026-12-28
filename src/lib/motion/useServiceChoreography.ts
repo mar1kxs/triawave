@@ -13,7 +13,7 @@ export function useServiceChoreography(path: string, desktop: boolean) {
       stop?.();
       stop = undefined;
       if (!isMotionDisabled()) stop = startServiceMotion(root, desktop);
-      else document.documentElement.classList.remove("wf-pending");
+      else document.documentElement.classList.remove("wf-pending", "art-pending");
     };
     sync();
     preference.addEventListener("change", sync);

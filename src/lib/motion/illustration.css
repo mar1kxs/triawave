@@ -1,0 +1,43 @@
+/* Live illustrations inlined by src/lib/motion/illustration.ts. */
+.live-art {
+  display: block;
+  overflow: visible;
+}
+:is(.service-hero, .strategy-hero, .about-approach) .live-art :where(g, path, rect, circle) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+html.service-motion-on .uiux-hero-cubes :where(path, rect, circle, text) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.service-hero .live-art {
+  width: 100%;
+  height: auto;
+}
+.strategy-signature .live-art {
+  flex: none;
+}
+
+/* Held until the entrance owns the artwork; index.html adds a timed escape. */
+html.art-pending .service-hero-layout > :not(.service-hero-text),
+html.art-pending .strategy-signature,
+html.art-pending .uiux-hero-cubes {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.art-pending .service-hero-layout > :not(.service-hero-text),
+  html.art-pending .strategy-signature,
+  html.art-pending .uiux-hero-cubes {
+    opacity: 1;
+  }
+}
+
+/* About: the physics engine moves the groups, entrances move their children. */
+.about-hero-physics g > :is(rect, path) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.about-approach .live-art {
+  overflow: visible;
+}

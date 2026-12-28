@@ -1,12 +1,16 @@
 import {
   IN_OUT, QUART, clamp, createMotionKit, ctaMotion, prepareHeaderIntro, progressBar, whenIntroReady,
 } from "../../lib/motion/kit";
+import type { Illustration } from "../../lib/motion/illustration";
 import { inlineDesigner } from "../wix/motion/designerMotion";
+import { findHeroArtwork } from "./heroArtwork";
+import "../../lib/motion/illustration.css";
 
 /**
- * Desktop choreography for /services/webflow-development, in the Home style:
- * a live Webflow Designer in the hero, decoding labels, masked headings,
- * framed project reveals with parallax, and the shared CTA cubes.
+ * Choreography shared by every service page, in the Home style: a live hero
+ * illustration, decoding labels, masked headings, framed project reveals with
+ * parallax, and the shared CTA cubes. The Webflow Designer is wired here; the
+ * other illustrations come from heroArtwork.ts.
  */
 export function startServiceMotion(root: HTMLElement, desktop: boolean) {
   const html = document.documentElement;
@@ -42,10 +46,12 @@ export function startServiceMotion(root: HTMLElement, desktop: boolean) {
 
   const artwork = hero?.querySelector<HTMLElement>(".service-hero-layout > :not(.service-hero-text), .strategy-signature, .uiux-hero-cubes") ?? null;
   const editor = isWebflow ? hero?.querySelector<HTMLElement>(".webflow-editor") ?? null : null;
-  if (artwork && !isWebflow) intro.push([prepare(artwork, [
+  const live = isWebflow ? null : findHeroArtwork(hero ?? null, desktop);
+  const artworkEntrance = () => prepare(artwork, [
     { opacity: 0, transform: "translateY(24px) scale(0.97)" },
     { opacity: 1, transform: "translateY(0) scale(1)" },
-  ], { duration: 1300 }), 350]);
+  ], { duration: 1300 });
+  if (artwork && !isWebflow && !live) intro.push([artworkEntrance(), 350]);
   const tags = editor ? all(".wix-editor-tags span", editor) : [];
   tags.forEach((tag, index) => intro.push([prepare(tag, [
     { opacity: 0, transform: "translateY(14px)" },
@@ -68,6 +74,47 @@ export function startServiceMotion(root: HTMLElement, desktop: boolean) {
     })
     : Promise.resolve();
 
+  // The other live illustrations load beside the text intro, never in front of it.
+  let illustration: Illustration | null = null;
+  let artworkStarted = 0;
+  if (live) html.classList.add("art-pending");
+  const liveReady = live ? live.start(kit) : null;
+  const startArtwork = () => void liveReady?.then((result) => {
+    if (kit.isDisposed() || !live) return;
+    const steps = result?.steps ?? [[artworkEntrance(), 0] as [Animation | null, number]];
+    const captions = result && live.detailed ? all(':scope > [class$="-tags"] > span', live.host) : [];
+    captions.forEach((caption, index) => steps.push([prepare(caption, [
+      { opacity: 0, transform: "translateY(14px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ], { duration: 800 }), 2300 + index * 120]));
+    const begin = () => {
+      if (kit.isDisposed()) return;
+      const lead = Math.max(0, 350 - (performance.now() - introStarted));
+      steps.forEach(([animation, delay]) => run(animation, lead + delay));
+      illustration = result;
+      artworkStarted = performance.now() + lead;
+    };
+    // Stacked layouts put the drawing below the fold: hold its first frame until it is seen.
+    if (live.host.getBoundingClientRect().top < window.innerHeight * 0.85) begin();
+    else {
+      const seen = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        seen.disconnect();
+        begin();
+      }, { threshold: 0.2 });
+      seen.observe(live.host);
+      kit.addCleanup(() => seen.disconnect());
+    }
+    // Every first frame is in place, so the hold can lift.
+    html.classList.remove("art-pending");
+  });
+  if (live) {
+    kit.watch(live.host);
+    kit.onTick((now) => {
+      if (illustration && now >= artworkStarted) illustration.tick(now - artworkStarted, kit.visible.has(live.host));
+    });
+  }
+
   let underlineTimer = 0;
   void designerReady.then(() => {
     if (kit.isDisposed()) return;
@@ -78,6 +125,7 @@ export function startServiceMotion(root: HTMLElement, desktop: boolean) {
       if (breadcrumb) Array.from(breadcrumb.children).forEach((span, index) => scramble(span, { duration: 900, delay: 300 + index * 250 }));
       underlineTimer = window.setTimeout(() => kit.addClass(accent, "wf-underline-in"), 900);
       introStarted = performance.now();
+      startArtwork();
     });
   });
   kit.addCleanup(() => window.clearTimeout(underlineTimer));
@@ -92,7 +140,12 @@ export function startServiceMotion(root: HTMLElement, desktop: boolean) {
     });
   }
 
-  // Hero copy drifts away as the page scrolls; the designer floats on mouse.
+  // Hero copy drifts away as the page scrolls; detailed artwork floats on mouse.
+  const floating = editor ?? (live?.detailed ? live.host : null);
+  if (live && floating) {
+    kit.watch(hero ?? null);
+    kit.setStyle(floating, "will-change", "transform");
+  }
   const heroText = hero?.querySelector<HTMLElement>(".service-hero-text, .strategy-hero-copy") ?? null;
   let heroHeight = 1;
   kit.onMeasure(() => { heroHeight = hero?.offsetHeight ?? window.innerHeight; });
@@ -103,10 +156,10 @@ export function startServiceMotion(root: HTMLElement, desktop: boolean) {
     setStyle(heroText, "opacity", (1 - p * 0.8).toFixed(3));
   });
   if (desktop) kit.onTick((_, y) => {
-    if (!editor || !hero || !kit.visible.has(hero)) return;
+    if (!floating || !hero || !kit.visible.has(hero)) return;
     const rx = (-kit.pointer.sy * 3).toFixed(2);
     const ry = (kit.pointer.sx * 4).toFixed(2);
-    setStyle(editor, "transform", `perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(${(-y * 0.06).toFixed(1)}px)`);
+    setStyle(floating, "transform", `perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(${(-y * 0.06).toFixed(1)}px)`);
   });
 
   /* -------------------------------------------------------------- projects */
@@ -274,6 +327,6 @@ export function startServiceMotion(root: HTMLElement, desktop: boolean) {
 
   return () => {
     kit.dispose();
-    html.classList.remove("service-motion-on", "wf-on", "wf-pending");
+    html.classList.remove("service-motion-on", "wf-on", "wf-pending", "art-pending");
   };
 }

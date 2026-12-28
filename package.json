@@ -19,6 +19,7 @@
     "seo:check": "node scripts/seo-check.mjs",
     "seo:check:http": "node scripts/seo-check-http.mjs",
     "validate": "npm run build",
+    "check:illustrations": "node scripts/check-illustrations.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
     "icons:generate": "node scripts/generate-icons.mjs"
   },
