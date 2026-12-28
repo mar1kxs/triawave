@@ -99,7 +99,6 @@ export function startDesktopMotion(root: HTMLElement) {
   /* ------------------------------------------------------------ hero intro */
 
   const hero = root.querySelector<HTMLElement>(".home-hero");
-  const heroCopy = hero?.querySelector<HTMLElement>(".hero-copy") ?? null;
   const heroSvg = hero?.querySelector<SVGSVGElement>(".hero-art-svg") ?? null;
   const header = document.querySelector<HTMLElement>(".site-header");
   const referral = document.querySelector<HTMLElement>(".referral-bar");
@@ -372,7 +371,6 @@ export function startDesktopMotion(root: HTMLElement) {
 
   let viewport = window.innerHeight;
   let documentHeight = 0;
-  let heroHeight = hero?.offsetHeight ?? viewport;
   let audienceTop = 0;
   let trackTop = 0;
   let trackHeight = 0;
@@ -382,7 +380,6 @@ export function startDesktopMotion(root: HTMLElement) {
   const measure = () => {
     viewport = window.innerHeight;
     documentHeight = document.documentElement.scrollHeight;
-    heroHeight = hero?.offsetHeight ?? viewport;
     workFrames.forEach((item) => {
       item.top = docTop(item.frame);
       item.height = item.frame.offsetHeight;
@@ -406,12 +403,6 @@ export function startDesktopMotion(root: HTMLElement) {
     ambient?.wake(true);
 
     if (progressBar) setStyle(progressBar, "transform", `scaleX(${clamp(y / Math.max(1, documentHeight - viewport))})`);
-
-    if (heroCopy) {
-      const p = clamp(y / heroHeight);
-      setStyle(heroCopy, "translate", `0 ${(p * heroHeight * 0.24).toFixed(1)}px`);
-      setStyle(heroCopy, "opacity", `${(1 - p * 0.85).toFixed(3)}`);
-    }
 
     workFrames.forEach(({ image, top, height }) => {
       if (!image) return;
@@ -488,9 +479,9 @@ export function startDesktopMotion(root: HTMLElement) {
   const heroLines = heroSvg ? all<SVGPathElement>(".ha-line", heroSvg) : [];
   cleanups.push(() => resetHeroLines(heroLines));
   const cubeDepth = [
-    { float: 9, speed: 0.00062, phase: 0, mouse: 22, scroll: 0.1 },
-    { float: 12, speed: 0.00051, phase: 2.1, mouse: 40, scroll: 0.22 },
-    { float: 7, speed: 0.00074, phase: 4.2, mouse: 58, scroll: 0.34 },
+    { float: 9, speed: 0.00062, phase: 0, mouse: 22 },
+    { float: 12, speed: 0.00051, phase: 2.1, mouse: 40 },
+    { float: 7, speed: 0.00074, phase: 4.2, mouse: 58 },
   ];
   if (hero) loopObserver.observe(hero);
 
@@ -535,7 +526,7 @@ export function startDesktopMotion(root: HTMLElement) {
       const offsets = cubeGroups.map((group, index) => {
         const depth = cubeDepth[index] ?? cubeDepth[0];
         const ox = pointer.sx * depth.mouse;
-        const oy = Math.sin(now * depth.speed + depth.phase) * depth.float + pointer.sy * depth.mouse * 0.6 - y * depth.scroll;
+        const oy = Math.sin(now * depth.speed + depth.phase) * depth.float + pointer.sy * depth.mouse * 0.6;
         setStyle(group, "transform", `translate(${ox.toFixed(2)}px, ${oy.toFixed(2)}px)`);
         return [ox, oy];
       });

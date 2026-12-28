@@ -16,9 +16,6 @@
     background: linear-gradient(90deg, transparent, var(--pink) 30%, #ffd1e7 50%, var(--pink) 70%, transparent);
     box-shadow: 0 0 18px 2px #f82b9366;
   }
-  html.hm-on .home-hero .hero-copy {
-    will-change: translate, opacity;
-  }
   html.hm-on .hero-art-svg {
     overflow: visible;
   }

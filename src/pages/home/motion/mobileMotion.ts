@@ -63,17 +63,17 @@ export function startMobileMotion(root: HTMLElement) {
       const groups = all<SVGGElement>(".ha-cube", svg);
       const links = all<SVGPathElement>(".ha-line", svg);
       const depth = [
-        { float: 8, speed: .0007, phase: 0, scroll: .12 },
-        { float: 11, speed: .00056, phase: 2.1, scroll: .26 },
-        { float: 6, speed: .0008, phase: 4.2, scroll: .4 },
+        { float: 8, speed: .0007, phase: 0 },
+        { float: 11, speed: .00056, phase: 2.1 },
+        { float: 6, speed: .0008, phase: 4.2 },
       ];
       kit.watch(hero);
-      kit.onTick((now, y) => {
+      kit.onTick((now) => {
         if (!kit.visible.has(hero)) return;
         const offsets = groups.map((group, index) => {
           const d = depth[index] ?? depth[0];
           const x = Math.cos(now * d.speed * .7 + d.phase) * d.float * .4;
-          const yOffset = Math.sin(now * d.speed + d.phase) * d.float - y * d.scroll;
+          const yOffset = Math.sin(now * d.speed + d.phase) * d.float;
           setStyle(group, "transform", `translate(${x.toFixed(2)}px,${yOffset.toFixed(2)}px)`);
           return [x, yOffset];
         });
