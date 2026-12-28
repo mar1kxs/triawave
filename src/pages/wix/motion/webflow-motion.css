@@ -83,72 +83,13 @@ html.wf-pending .site-header {
     transform-origin: center;
   }
 
-  /* Projects: sticky title recedes; cards get the selection frame on hover. */
+  /* Projects: sticky title recedes behind the cards. */
   html.wf-on .webflow-page .strategy-projects-heading {
     transform-origin: center top;
   }
   html.wf-on .webflow-page .service-project-card {
     will-change: translate;
   }
-  html.wf-on .webflow-page .hm-select {
-    display: block;
-    position: absolute;
-    z-index: 4;
-    inset: 14px;
-    pointer-events: none;
-    opacity: 0;
-    transform: scale(1.04);
-    transition: opacity 360ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-    --hm-c: var(--pink);
-    background:
-      linear-gradient(var(--hm-c), var(--hm-c)) top left / 22px 1.5px no-repeat,
-      linear-gradient(var(--hm-c), var(--hm-c)) top left / 1.5px 22px no-repeat,
-      linear-gradient(var(--hm-c), var(--hm-c)) top right / 22px 1.5px no-repeat,
-      linear-gradient(var(--hm-c), var(--hm-c)) top right / 1.5px 22px no-repeat,
-      linear-gradient(var(--hm-c), var(--hm-c)) bottom left / 22px 1.5px no-repeat,
-      linear-gradient(var(--hm-c), var(--hm-c)) bottom left / 1.5px 22px no-repeat,
-      linear-gradient(var(--hm-c), var(--hm-c)) bottom right / 22px 1.5px no-repeat,
-      linear-gradient(var(--hm-c), var(--hm-c)) bottom right / 1.5px 22px no-repeat;
-  }
-  html.wf-on .webflow-page .hm-select::after {
-    content: attr(data-size);
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    padding: 4px 7px;
-    background: var(--pink);
-    color: #fff;
-    font-family: var(--display);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    html.wf-on .webflow-page .service-project-card:hover .hm-select {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  /* Process: a pink rule fills down the steps as you scroll. */
-  html.wf-on .webflow-page .service-process-steps {
-    position: relative;
-  }
-  html.wf-on .webflow-page .service-process-steps::after {
-    content: "";
-    position: absolute;
-    left: -1px;
-    top: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--pink);
-    box-shadow: 0 0 10px #f82b9380;
-    transform: scaleY(var(--wf-process, 0));
-    transform-origin: top;
-    pointer-events: none;
-  }
-
   /* FAQ: questions lean in on hover. */
   html.wf-on .webflow-page .strategy-faq-trigger {
     transition: padding-left 450ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease;

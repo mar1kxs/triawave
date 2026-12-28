@@ -1,0 +1,60 @@
+/* Shared choreography for service pages. */
+  html.service-motion-on .strategy-page .km-line {
+    display: block;
+    overflow: clip;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+  html.service-motion-on .strategy-page .km-line-inner {
+    display: block;
+    transform-origin: left bottom;
+  }
+  html.service-motion-on .strategy-page .km-char {
+    display: inline-block;
+  }
+  html.service-motion-on .strategy-page :is(h1, h2) :is(.km-line, .km-line-inner) {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    background: none;
+  }
+  html.service-motion-on .strategy-page .math-grid h1 .wf-underline {
+    text-decoration: none;
+    background: linear-gradient(var(--pink), var(--pink)) left calc(100% - 0.02em) / 0% 3px no-repeat;
+    padding-bottom: 0.06em;
+    transition: background-size 1100ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  html.service-motion-on .strategy-page .math-grid h1 .wf-underline-in {
+    background-size: 100% 3px;
+  }
+  html.service-motion-on .km-progress {
+    display: block;
+    position: fixed;
+    z-index: 40;
+    inset: 0 0 auto;
+    height: 2px;
+    pointer-events: none;
+  }
+  html.service-motion-on .km-progress span {
+    display: block;
+    height: 100%;
+    background: var(--pink);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  html.service-motion-on .strategy-page .strategy-projects-heading {
+    transform-origin: center top;
+  }
+
+.inner-cta .inner-cubes svg { overflow: visible; }
+.inner-cta .ic-cube {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.inner-cta h2.km-in span {
+  background: linear-gradient(100deg, var(--pink) 40%, #ffd6ea 50%, var(--pink) 60%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hm-sheen 2.4s cubic-bezier(0.65, 0, 0.35, 1) 1 forwards;
+}

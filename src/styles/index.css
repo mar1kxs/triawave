@@ -13,6 +13,7 @@
 @import "./home-reference-motion.css";
 @import "./home-missing-motion.css";
 @import "../pages/shared/service-pages-adaptive.css";
+@import "../pages/shared/service-motion.css";
 @import "./mobile.css";
 @import "./touch-active.css";
 

@@ -1,5 +1,6 @@
 import { subscribeToScrollUpdates } from "./smoothScroll";
 import { scrambleText } from "../../pages/home/motion/scramble";
+import { createAmbientLoop } from "./ambient";
 
 /**
  * Shared toolkit for desktop page choreography.
@@ -159,9 +160,11 @@ export function createMotionKit(root: HTMLElement) {
 
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   const visible = new Set<Element>();
+  let ambient: ReturnType<typeof createAmbientLoop> | undefined;
   const loopObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) visible.add(entry.target);
     else visible.delete(entry.target);
+    if (visible.size) ambient?.wake(true);
   }), { rootMargin: "100px 0px" });
   const watch = (element: Element | null) => { if (element) loopObserver.observe(element); };
 
@@ -202,18 +205,24 @@ export function createMotionKit(root: HTMLElement) {
       if (event.pointerType !== "mouse") return;
       pointer.x = event.clientX / window.innerWidth * 2 - 1;
       pointer.y = event.clientY / window.innerHeight * 2 - 1;
+      if (visible.size) ambient?.wake(true);
     };
     window.addEventListener("pointermove", onPointer, { passive: true });
 
-    let frame = 0;
     const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
+      if (disposed || document.hidden || !visible.size) return;
       pointer.sx = lerp(pointer.sx, pointer.x, 0.06);
       pointer.sy = lerp(pointer.sy, pointer.y, 0.06);
       const y = window.scrollY;
       tickHandlers.forEach((handler) => handler(now, y));
+      ambient?.wake();
     };
-    if (tickHandlers.length) frame = requestAnimationFrame(tick);
+    if (tickHandlers.length) {
+      ambient = createAmbientLoop(tick);
+      if (visible.size) ambient.wake();
+    }
+    const onVisibility = () => { if (!document.hidden && visible.size) ambient?.wake(true); };
+    document.addEventListener("visibilitychange", onVisibility);
 
     cleanups.push(() => {
       revealObserver.disconnect();
@@ -222,8 +231,9 @@ export function createMotionKit(root: HTMLElement) {
       window.removeEventListener("resize", measure);
       window.removeEventListener("load", measure);
       window.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("visibilitychange", onVisibility);
       unsubscribe();
-      cancelAnimationFrame(frame);
+      ambient?.stop();
     });
     measure();
   };
@@ -309,7 +319,8 @@ export function ctaMotion(kit: MotionKit, cta: HTMLElement | null) {
     kit.run(copy, 260);
     kit.run(button, 420);
     drops.forEach((drop, index) => kit.run(drop, 200 + index * 170));
-    window.setTimeout(() => kit.addClass(cta.querySelector("h2"), "km-in"), 700);
+    const sheen = window.setTimeout(() => kit.addClass(cta.querySelector("h2"), "km-in"), 700);
+    kit.addCleanup(() => window.clearTimeout(sheen));
   });
   kit.watch(cta);
   kit.onTick((now) => {

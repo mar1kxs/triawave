@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { usePageMotion } from "./usePageMotion";
-import { useServiceDetailsMotion } from "./useServiceDetailsMotion";
+import { useServiceChoreography } from "./useServiceChoreography";
+import { useClosingCtaMotion } from "./useClosingCtaMotion";
 
 const desktopQuery = "(min-width: 901px)";
 const subscribe = (notify: () => void) => {
@@ -11,14 +12,15 @@ const subscribe = (notify: () => void) => {
 const desktopSnapshot = () => window.matchMedia(desktopQuery).matches;
 const serverSnapshot = () => false;
 
-/** Reinitialize shared reveals when Webflow crosses its choreography breakpoint. */
+/** Reinitialize service reveals when the desktop breakpoint changes. */
 export function PageMotion({ path }: { path: string }) {
   const desktop = useSyncExternalStore(subscribe, desktopSnapshot, serverSnapshot);
-  return <PageMotionEffect key={path.endsWith("/webflow-development") ? String(desktop) : "shared"} path={path} />;
+  return <PageMotionEffect key={path.startsWith("/services/") ? String(desktop) : "shared"} path={path} desktop={desktop} />;
 }
 
-function PageMotionEffect({ path }: { path: string }) {
+function PageMotionEffect({ path, desktop }: { path: string; desktop: boolean }) {
+  useServiceChoreography(path, desktop);
+  useClosingCtaMotion(path);
   usePageMotion(path);
-  useServiceDetailsMotion(path);
   return null;
 }
