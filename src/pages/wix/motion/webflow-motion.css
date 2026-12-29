@@ -90,17 +90,6 @@ html.wf-pending .site-header {
   html.wf-on .webflow-page .service-project-card {
     will-change: translate;
   }
-  /* FAQ: questions lean in on hover. */
-  html.wf-on .webflow-page .strategy-faq-trigger {
-    transition: padding-left 450ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    html.wf-on .webflow-page .strategy-faq-item:not([data-open="true"]) .strategy-faq-trigger:hover {
-      padding-left: 30px;
-      color: var(--pink);
-    }
-  }
-
   /* CTA cubes and sheen (shared with Home). */
   html.wf-on .webflow-page .inner-cubes svg { overflow: visible; }
   html.wf-on .webflow-page .ic-cube {
