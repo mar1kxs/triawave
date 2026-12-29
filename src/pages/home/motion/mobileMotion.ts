@@ -134,46 +134,13 @@ export function startMobileMotion(root: HTMLElement) {
 
   const grid = root.querySelector<HTMLElement>(".work-grid");
   const cards = grid ? all<HTMLElement>(".work-card", grid) : [];
-  const phone = window.matchMedia("(max-width: 700px)").matches;
-  if (grid && cards.length && phone) {
-    const entries = cards.map(card => prepare(card, [
-      { opacity: 0, transform: "translateX(70px)" },
-      { opacity: 1, transform: "translateX(0)" },
-    ], { duration: 1100 }));
-    const images = cards.map(card => prepare(card.querySelector(".work-image img"), [
-      { scale: "1.35" }, { scale: "1.12" },
-    ], { duration: 1600 }));
-    const meta = fadeUp(root.querySelector(".work-rail-meta"), 12, 800);
-    unit(grid, () => {
-      entries.forEach((entry, index) => run(entry, index * 90));
-      images.forEach((image, index) => run(image, index * 90));
-      run(meta, 400);
-    });
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const box = grid.getBoundingClientRect();
-      const anchor = box.left + parseFloat(getComputedStyle(grid).paddingLeft || "0");
-      const positions = cards.map(card => card.getBoundingClientRect());
-      positions.forEach((rect, index) => {
-        const distance = clamp(Math.abs(rect.left - anchor) / rect.width, 0, 1.2);
-        const signed = clamp((rect.left - anchor) / rect.width, -1, 1);
-        setStyle(cards[index], "scale", (1 - Math.min(1, distance) * .06).toFixed(4));
-        setStyle(cards[index], "opacity", (1 - Math.min(1, distance) * .35).toFixed(3));
-        const image = cards[index].querySelector<HTMLElement>(".work-image img");
-        if (image) setStyle(image, "translate", `${(signed * -8).toFixed(2)}% 0`);
-      });
-    };
-    const onRail = () => { if (!frame) frame = requestAnimationFrame(update); };
-    grid.addEventListener("scroll", onRail, { passive: true });
-    kit.onMeasure(onRail);
-    kit.addCleanup(() => { grid.removeEventListener("scroll", onRail); cancelAnimationFrame(frame); });
-  } else {
-    cards.forEach(card => {
-      const entry = fadeUp(card, 32, 1000);
-      unit(card, () => run(entry, 0));
-    });
-  }
+  cards.forEach(card => {
+    const entry = fadeUp(card, 24, 900, 0);
+    const image = prepare(card.querySelector(".work-image img"), [
+      { scale: "1.04" }, { scale: "1" },
+    ], { duration: 1100 });
+    unit(card, () => { run(entry, 0); run(image, 0); });
+  });
 
   /* -------------------------------------------------------------- audience */
   all(".audience-card").forEach((card) => {

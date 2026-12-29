@@ -16,6 +16,7 @@
 @import "../pages/shared/service-motion.css";
 @import "./mobile.css";
 @import "./touch-active.css";
+@import "./mobile-navigation.css";
 
 .page-hidden .strategy-project-track,
 .page-hidden .referral-bar__track {

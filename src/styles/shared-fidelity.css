@@ -214,14 +214,10 @@
   }
   .site-header:has(.mobile-nav) {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 20px;
     position: fixed;
-    inset: 0 0 auto;
+    inset: var(--mobile-header-top, 0px) 0 auto;
     transform: none;
     z-index: 50;
-  }
-  .site-header:has(.mobile-nav) > .brand {
-    width: 138px;
   }
   .site-header:has(.mobile-nav) > .header-cta {
     display: none;
@@ -236,12 +232,13 @@
     background: #050506;
     border: 0;
     display: block;
-    height: 100dvh;
-    inset: 0;
+    height: calc(100vh - var(--mobile-header-top, 0px));
+    height: calc(100dvh - var(--mobile-header-top, 0px));
+    inset: var(--mobile-header-top, 0px) 0 0;
     max-height: none;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 84px 20px max(24px, env(safe-area-inset-bottom));
+    padding: calc(var(--mobile-header-height, 72px) + 12px) 20px max(24px, env(safe-area-inset-bottom));
     position: fixed;
     z-index: 0;
     box-sizing: border-box;

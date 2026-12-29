@@ -1,4 +1,17 @@
 /* Shared mobile measurements from the 390px Figma frames; content stays fluid. */
+.home-page .work-image picture { position: absolute; inset: 0; display: block; }
+/* Phone and tablet layouts keep the home artwork and work rail out of the way. */
+@media (max-width: 900px) {
+  .home-page .hero-art { display: none; }
+  .home-page .work-grid { display: block; overflow: visible; }
+  .home-page .work-grid > .work-card { display: block; width: 100%; padding: 0; }
+  .home-page .work-grid > .work-card + .work-card { margin-top: 60px; }
+  .home-page .work-grid > .work-card .work-image { width: 100%; }
+  .home-page .work-image picture { position: absolute; inset: 0; display: block; }
+  .home-page .work-grid > .work-card .work-copy { width: 100%; margin-top: 20px; }
+  .home-page .hm-dock { display: none; }
+  .service-process { padding-bottom: 24px; }
+}
 @media (max-width: 700px) {
   :root { --page-pad: 20px; }
   .section-head, .inner-section-label { line-height: 14px; padding-top: 12px; }
@@ -25,10 +38,12 @@
   .footer-services { margin: 0; }
   .footer-services > div { grid-template-columns: minmax(0, 1fr); }
   .footer-services a { grid-template-columns: 20px minmax(0, 1fr) 16px; gap: 12px; padding: 14px 0; font-size: 14px; line-height: 18px; }
-  .legal-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 8px; padding: 21px 20px 32px; font-size: 10px; line-height: 14px; }
+  .legal-strip { box-sizing: border-box; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 4px; padding: 21px 20px 24px; font-size: 10px; line-height: 14px; }
   .legal-strip > span { grid-column: span 3; }
   .legal-strip > span:nth-child(2) { text-align: right; }
   .legal-strip > a { grid-column: span 2; }
+  .legal-strip > .cookie-settings-link { grid-column: span 2; justify-self: center; white-space: nowrap; }
   .legal-strip > a:nth-child(4) { text-align: center; }
   .legal-strip > :last-child { grid-column: span 2; text-align: right; justify-self: end; }
+  .home-page .process-step::before { left: -36px; }
 }

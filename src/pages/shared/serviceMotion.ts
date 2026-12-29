@@ -148,13 +148,15 @@ export function startServiceMotion(root: HTMLElement, desktop: boolean) {
   }
   const heroText = hero?.querySelector<HTMLElement>(".service-hero-text, .strategy-hero-copy") ?? null;
   let heroHeight = 1;
-  kit.onMeasure(() => { heroHeight = hero?.offsetHeight ?? window.innerHeight; });
-  kit.onScroll((y) => {
-    if (!heroText) return;
-    const p = clamp(y / heroHeight);
-    setStyle(heroText, "translate", `0 ${(p * heroHeight * 0.18).toFixed(1)}px`);
-    setStyle(heroText, "opacity", (1 - p * 0.8).toFixed(3));
-  });
+  if (desktop) {
+    kit.onMeasure(() => { heroHeight = hero?.offsetHeight ?? window.innerHeight; });
+    kit.onScroll((y) => {
+      if (!heroText) return;
+      const p = clamp(y / heroHeight);
+      setStyle(heroText, "translate", `0 ${(p * heroHeight * 0.18).toFixed(1)}px`);
+      setStyle(heroText, "opacity", (1 - p * 0.8).toFixed(3));
+    });
+  }
   if (desktop) kit.onTick((_, y) => {
     if (!floating || !hero || !kit.visible.has(hero)) return;
     const rx = (-kit.pointer.sy * 3).toFixed(2);

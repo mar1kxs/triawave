@@ -10,13 +10,9 @@ import { ServicesSection } from "./sections/ServicesSection";
 import { ProcessSection } from "./sections/ProcessSection";
 import { ProcessStrip } from "./sections/ProcessStrip";
 import { useHomeMotion } from "./hooks/useHomeMotion";
-import { useMobileDock } from "./hooks/useMobileDock";
-import { AppLink } from "../../components/ui/AppLink";
-import { SITE } from "../../config/site";
 
 export default function HomePage() {
   const motionRef = useHomeMotion();
-  useMobileDock(motionRef);
   useEffect(() => {
     const page = motionRef.current;
     const header = document.querySelector<HTMLElement>(".site-header");
@@ -47,7 +43,6 @@ export default function HomePage() {
         <ServicesSection />
         <ProcessSection />
         <InnerPageCTA />
-        <AppLink href={SITE.contactUrl} className="hm-dock">Start a project <span aria-hidden="true">↗</span></AppLink>
       </main>
       <Footer />
     </Shell>

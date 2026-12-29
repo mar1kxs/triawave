@@ -33,5 +33,21 @@
 .cookie-policy-page p:not(.eyebrow) { color: var(--muted); font: 15px/1.7 Inter,sans-serif; }
 @keyframes cookie-fade-in { from { opacity: 0; } }
 @keyframes cookie-modal-in { from { opacity: 0; transform: translateY(8px); } }
-@media (max-width: 760px) { .cookie-banner { align-items: stretch; flex-direction: column; gap: 12px; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); } .cookie-banner-actions { display: grid; grid-template-columns: 1fr 1fr; } .cookie-banner-actions .cookie-button--primary { grid-column: 1 / -1; grid-row: 1; } .cookie-banner-actions .cookie-button { width: 100%; } }
-@media (max-width: 520px) { .cookie-overlay { align-items: end; padding: 0; } .cookie-modal { max-height: min(90dvh, 740px); width: 100%; } .cookie-modal header { padding: 26px 22px 20px; } .cookie-category { align-items: flex-start; padding: 19px 22px; gap: 14px; } .cookie-modal footer { padding: 16px 22px max(20px, env(safe-area-inset-bottom)); } .cookie-modal footer .cookie-button { width: 100%; } }
+@media (max-width: 760px) {
+  .cookie-banner { align-items: stretch; flex-direction: column; gap: 10px; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  .cookie-banner p { font-size: 12px; line-height: 1.4; }
+  .cookie-banner-actions { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+  .cookie-banner-actions .cookie-button { flex: 1 1 auto; min-height: 38px; padding: 8px 6px; font-size: 9px; letter-spacing: .035em; }
+}
+@media (max-width: 520px) {
+  .cookie-overlay { align-items: end; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .cookie-modal { max-height: 85dvh; width: min(100%, 420px); }
+  .cookie-modal header { padding: 18px 18px 14px; }
+  .cookie-modal h2 { font-size: 22px; margin-bottom: 6px; }
+  .cookie-modal header p, .cookie-category p { font-size: 12px; line-height: 1.4; }
+  .cookie-modal-close { top: 8px; right: 8px; width: 36px; height: 36px; font-size: 25px; }
+  .cookie-category { align-items: center; padding: 14px 18px; gap: 12px; }
+  .cookie-category h3 { font-size: 14px; margin-bottom: 4px; }
+  .cookie-modal footer { padding: 12px 18px 16px; }
+  .cookie-modal footer .cookie-button { min-width: 140px; min-height: 38px; padding: 8px 12px; }
+}

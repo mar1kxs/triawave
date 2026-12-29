@@ -844,10 +844,6 @@
     gap: 5px;
     background: #1d1d20;
   }
-  .site-header > .mobile-toggle span { width: 13px; height: 1px; transition: transform 180ms ease; }
-  .site-header > .mobile-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
-  .site-header > .mobile-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
-
   .home-page .home-hero {
     height: auto;
     min-height: calc(100vh - var(--home-top-chrome, 106px));
